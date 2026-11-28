@@ -1,0 +1,20 @@
+# Never commit raw or private community archives
+work/
+private/
+distill_bundles/
+*.db
+*.db-wal
+*.db-shm
+keys.json
+normalized*.json
+site/data/kb-data.local.json
+
+# Python / OS / Editor
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
