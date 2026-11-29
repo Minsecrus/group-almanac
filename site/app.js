@@ -7,6 +7,15 @@
   const ALMANAC_PAGE_SIZE = 60;
   const VAULT_PAGE_SIZE = 36;
 
+  const ICONS = {
+    bookmark: `<svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M5.5 3.2H14.5C15.1 3.2 15.5 3.6 15.5 4.2V16.8L10 13.5L4.5 16.8V4.2C4.5 3.6 4.9 3.2 5.5 3.2Z" stroke-linejoin="round"/></svg>`,
+    copy: `<svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65"><rect x="7" y="7" width="9.5" height="9.5" rx="1.6"/><path d="M13 7V5C13 4.2 12.3 3.5 11.5 3.5H5C4.2 3.5 3.5 4.2 3.5 5V11.5C3.5 12.3 4.2 13 5 13H7"/></svg>`,
+    check: `<svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.5 10.5L8.2 14.2L15.5 6.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    arrowUpRight: `<svg class="icon-xs" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M4.5 11.5L11.5 4.5M6 4.5H11.5V10" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    arrowRight: `<svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4.5 10H15.5M11 5.5L15.5 10L11 14.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    alert: `<svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 3.2L17.4 16.2H2.6L10 3.2Z" stroke-linejoin="round"/><path d="M10 8.2V11.4M10 13.8H10.01" stroke-linecap="round"/></svg>`,
+  };
+
   const CAT_ICONS = {
     all: `<svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="6" height="6" rx="1.4"/><rect x="11" y="3" width="6" height="6" rx="1.4"/><rect x="3" y="11" width="6" height="6" rx="1.4"/><rect x="11" y="11" width="6" height="6" rx="1.4"/></svg>`,
     safety: `<svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 2.5L16.5 5.2V9.8C16.5 13.7 13.7 16.9 10 18C6.3 16.9 3.5 13.7 3.5 9.8V5.2L10 2.5Z"/><path d="M10 7.2V10.6M10 13.2H10.01" stroke-linecap="round"/></svg>`,
@@ -17,6 +26,16 @@
     deep: `<svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="6.5"/><circle cx="10" cy="10" r="2.2"/><path d="M10 3.5V6M10 14V16.5M3.5 10H6M14 10H16.5" stroke-linecap="round"/></svg>`,
     chronicle: `<svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3.5V16.5M5 5.5H15.5M5 10H13.5M5 14.5H11" stroke-linecap="round"/></svg>`,
     events: `<svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.2" y="4.5" width="13.6" height="12.5" rx="2"/><path d="M3.2 8.8H16.8M7 2.8V5.5M13 2.8V5.5" stroke-linecap="round"/></svg>`,
+  };
+
+  const VAULT_ICONS = {
+    all: CAT_ICONS.all,
+    paper: `<svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5.5 2.8H12L15.5 6.3V16.5C15.5 17 15.1 17.4 14.5 17.4H5.5C4.9 17.4 4.5 17 4.5 16.5V3.7C4.5 3.2 4.9 2.8 5.5 2.8Z" stroke-linejoin="round"/><path d="M11.8 3V6.5H15.3M7.5 10H12.5M7.5 13H11" stroke-linecap="round"/></svg>`,
+    github: `<svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6.2" cy="5" r="2"/><circle cx="6.2" cy="15" r="2"/><circle cx="14" cy="7.5" r="2"/><path d="M6.2 7V13M14 9.5C14 12.2 10 12.2 6.2 13" stroke-linecap="round"/></svg>`,
+    model: `<svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5.5" y="5.5" width="9" height="9" rx="1.6"/><path d="M8 2.8V5.5M12 2.8V5.5M8 14.5V17.2M12 14.5V17.2M2.8 8H5.5M2.8 12H5.5M14.5 8H17.2M14.5 12H17.2" stroke-linecap="round"/></svg>`,
+    article: `<svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 4.5C3.5 3.9 4 3.5 4.6 3.5H9.2V16.5H4.6C4 16.5 3.5 16.1 3.5 15.5V4.5ZM10.8 3.5H15.4C16 3.5 16.5 3.9 16.5 4.5V15.5C16.5 16.1 16 16.5 15.4 16.5H10.8V3.5Z" stroke-linejoin="round"/></svg>`,
+    tool: CAT_ICONS.tools,
+    file: `<svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.2 5.2C3.2 4.5 3.8 4 4.5 4H8.4L10 5.8H15.5C16.2 5.8 16.8 6.4 16.8 7.1V14.8C16.8 15.5 16.2 16 15.5 16H4.5C3.8 16 3.2 15.5 3.2 14.8V5.2Z" stroke-linejoin="round"/></svg>`,
   };
 
   const VAULT_TYPES = [
@@ -30,15 +49,13 @@
   ];
 
   const VAULT_META = {
-    paper: { label: "ARXIV / 论文", seal: "seal-danger" },
-    github: { label: "GITHUB 开源", seal: "seal-success" },
-    model: { label: "MODEL / HF", seal: "seal-info" },
-    article: { label: "深度文章", seal: "seal-warning" },
-    tool: { label: "工具文档", seal: "seal-info" },
-    file: { label: "群文件", seal: "seal-muted" },
+    paper: { label: "论文", status: "danger" },
+    github: { label: "GitHub", status: "success" },
+    model: { label: "模型", status: "info" },
+    article: { label: "文章", status: "warning" },
+    tool: { label: "文档", status: "info" },
+    file: { label: "文件", status: "muted" },
   };
-
-  const DEFAULT_CHIPS = ["Agent", "评测", "算力", "避坑", "开源", "论文"];
 
   const state = {
     data: null,
@@ -46,21 +63,25 @@
     catMap: new Map(),
     entryMap: new Map(),
     group: "all",
-    view: "gallery",
+    view: "archive",
+    layout: "gallery",
     scope: "active",
     sort: "priority",
     category: "all",
     vaultType: "all",
-    tag: "all",
-    query: "",
+    tags: new Set(),
     limit: GALLERY_PAGE_SIZE,
     bookmarks: loadBookmarks(),
     selectedPulseIdx: 0,
+    pulsePts: [],
     drawerOrder: [],
     activeDrawerId: null,
     cmdOpen: false,
     cmdItems: [],
-    cmdActiveIdx: 0,
+    cmdCols: [],
+    cmdActiveIdx: -1,
+    highlightMatrixScenario: null,
+    highlightTimer: null,
     toastTimer: null,
   };
 
@@ -112,35 +133,56 @@
     clearTimeout(state.toastTimer);
     state.toastTimer = setTimeout(() => {
       el.classList.add("hidden");
-    }, 2400);
+    }, 2200);
   }
 
-  async function copyText(text, successMsg = "已复制到剪贴板") {
+  function triggerCopyMicro(el, labelHtml = ICONS.check) {
+    if (!el) return;
+    if (!el.dataset.origHtml) {
+      el.dataset.origHtml = el.innerHTML;
+    }
+    clearTimeout(el._copyTimer);
+    el.innerHTML = labelHtml;
+    el.classList.add("is-copied");
+    el._copyTimer = setTimeout(() => {
+      el.innerHTML = el.dataset.origHtml || "";
+      el.classList.remove("is-copied");
+    }, 1400);
+  }
+
+  async function copyText(text, triggerEl = null, labelHtml = ICONS.check) {
     const value = String(text ?? "");
     if (!value) return;
+    let ok = false;
     try {
       if (navigator.clipboard && window.isSecureContext) {
         await navigator.clipboard.writeText(value);
-        showToast(successMsg);
-        return;
+        ok = true;
       }
     } catch {
       // Fallback below
     }
-    const ta = document.createElement("textarea");
-    ta.value = value;
-    ta.setAttribute("readonly", "");
-    ta.style.position = "fixed";
-    ta.style.top = "-9999px";
-    document.body.appendChild(ta);
-    ta.select();
-    try {
-      document.execCommand("copy");
-      showToast(successMsg);
-    } catch {
-      showToast("复制失败，请手动选中文本复制");
+    if (!ok) {
+      const ta = document.createElement("textarea");
+      ta.value = value;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        ok = document.execCommand("copy");
+      } catch {
+        ok = false;
+      }
+      document.body.removeChild(ta);
     }
-    document.body.removeChild(ta);
+    if (ok) {
+      if (triggerEl) triggerCopyMicro(triggerEl, labelHtml);
+      else showToast("已复制");
+    } else {
+      showToast("复制失败");
+    }
   }
 
   function initTheme() {
@@ -153,19 +195,19 @@
     }
     applyTheme(saved, false);
 
-    document.querySelectorAll("[data-theme-choice]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        applyTheme(btn.dataset.themeChoice || "paper", true);
-      });
+    $("theme-toggle-btn")?.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      applyTheme(cur === "obsidian" ? "paper" : "obsidian", true);
     });
   }
 
   function applyTheme(theme, persist) {
     const t = theme === "obsidian" ? "obsidian" : "paper";
     document.documentElement.setAttribute("data-theme", t);
-    document.querySelectorAll("[data-theme-choice]").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.themeChoice === t);
-    });
+    const btn = $("theme-toggle-btn");
+    if (btn) {
+      btn.title = t === "obsidian" ? "切换浅色主题" : "切换深色主题";
+    }
     if (persist) {
       try {
         localStorage.setItem(THEME_KEY, t);
@@ -182,7 +224,7 @@
       showToast("已取消收藏");
     } else {
       state.bookmarks.add(id);
-      showToast("已加入「我的收藏」");
+      showToast("已收藏");
     }
     saveBookmarks();
     updateSavedBadge();
@@ -194,186 +236,822 @@
 
   function updateSavedBadge() {
     const badge = $("saved-count-badge");
-    if (badge) badge.textContent = String(state.bookmarks.size);
+    if (badge) {
+      badge.textContent = String(state.bookmarks.size);
+      badge.classList.toggle("hidden", state.bookmarks.size === 0);
+    }
     const navSaved = $("nav-saved-btn");
     if (navSaved) {
-      navSaved.classList.toggle("active", state.scope === "saved" && state.view !== "vault");
+      const isSavedMode = state.scope === "saved" && state.view === "archive";
+      navSaved.classList.toggle("active", isSavedMode);
     }
   }
 
-  function renderQuickChips() {
-    const container = $("quick-chips");
-    if (!container) return;
-    const chips = state.data?.meta?.quick_chips || DEFAULT_CHIPS;
-    container.innerHTML = `
-      <span class="chips-label mono">CURATED:</span>
-      ${chips
-        .map(
-          (c) =>
-            `<button type="button" class="quick-chip" data-query="${escHtml(c)}">${escHtml(c)}</button>`
-        )
-        .join("")}
-    `;
+  function hydrateMeta() {
+    const { meta, resources, daily_series } = state.data;
+    if (meta?.title) {
+      document.title = meta.title;
+      const shortTitle = String(meta.title).split("·")[0].trim() || meta.title;
+      if ($("site-title")) $("site-title").textContent = shortTitle;
+    }
 
-    container.querySelectorAll(".quick-chip[data-query]").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        const q = chip.dataset.query || "";
-        state.query = q;
-        const searchInput = $("search-input");
-        const clearSearch = $("clear-search");
-        if (searchInput) searchInput.value = q;
-        if (clearSearch) clearSearch.classList.toggle("hidden", !q);
+    const series = daily_series || [];
+    const peakDay = series.reduce(
+      (best, d, i) => (!best || d.member_messages > best.val ? { idx: i, val: d.member_messages } : best),
+      null
+    );
+    state.selectedPulseIdx = peakDay ? peakDay.idx : Math.max(0, series.length - 1);
+    updateSavedBadge();
+  }
+
+  /* ==================== SECONDARY FILTER POPOVER & SIDEBAR ==================== */
+  function renderGroupRibbon() {
+    const container = $("group-ribbon");
+    if (!container || !state.data) return;
+
+    const { entries, resources, groups } = state.data;
+    const isVault = state.view === "vault";
+
+    const entryCounts = new Map();
+    const resCounts = new Map();
+    entries.forEach((e) => entryCounts.set(e.group, (entryCounts.get(e.group) || 0) + 1));
+    resources.forEach((r) => resCounts.set(r.group, (resCounts.get(r.group) || 0) + 1));
+
+    const items = [
+      {
+        id: "all",
+        name: "全部",
+        accent: "all",
+        count: isVault ? resources.length : entries.length,
+      },
+      ...groups.map((g) => ({
+        id: g.id,
+        name: g.short || g.name,
+        accent: g.accent || "pine",
+        count: isVault ? resCounts.get(g.id) || 0 : entryCounts.get(g.id) || 0,
+      })),
+    ];
+
+    container.innerHTML = items
+      .map(
+        (p) => `
+      <button type="button" class="facet-item ${state.group === p.id ? "active" : ""}" data-group-id="${escHtml(p.id)}">
+        <span class="facet-item-left">
+          <span class="group-dot dot-${escHtml(p.accent)}"></span>
+          <span>${escHtml(p.name)}</span>
+        </span>
+        <span class="facet-count">${p.count}</span>
+      </button>
+    `
+      )
+      .join("");
+
+    container.querySelectorAll("[data-group-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.group = btn.dataset.groupId || "all";
+        state.tags.clear();
         resetPageLimit();
         renderWorkspace();
-        $("workspace-top")?.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     });
   }
 
-  function renderSpotlight() {
-    const grid = $("spotlight-grid");
-    if (!grid || !state.data) return;
+  function updateFilterPopoverMeta() {
+    const isVault = state.view === "vault";
+    const count =
+      (state.group !== "all" ? 1 : 0) +
+      (!isVault && state.scope !== "active" ? 1 : 0) +
+      (!isVault ? state.tags.size : 0);
 
-    const rawSpot = state.data.spotlight;
-    let items = [];
-    if (Array.isArray(rawSpot) && rawSpot.length) {
-      items = rawSpot;
-    } else {
-      items = (state.data.entries || [])
-        .filter((e) => e.featured)
-        .slice(0, 3)
-        .map((e, idx) => ({
-          entry_id: e.id,
-          variant: idx === 0 ? "danger" : idx === 1 ? "amber" : "pine",
-          kicker: `${e.code} · ${state.catMap.get(e.category)?.name || e.category}`,
-          badge: e.status || "精选置顶",
-          badge_type: e.status_type || "info",
-          title: e.title,
-          summary: e.summary,
-          meta: `${state.groupMap.get(e.group)?.short || e.group} · ${e.source || ""}`,
-          copy_label: e.copy_label || "",
-          copy_value: e.copy_value || "",
-        }));
+    const groupWrap = $("filter-trigger-group");
+    const badge = $("filter-active-badge");
+    const toggleBtn = $("filter-toggle-btn");
+    const resetBtn = $("popover-reset-btn");
+    if (groupWrap) groupWrap.classList.toggle("has-active", count > 0);
+    if (badge) {
+      badge.textContent = String(count);
+      badge.classList.toggle("hidden", count === 0);
+    }
+    if (toggleBtn) toggleBtn.classList.toggle("active", count > 0);
+    if (resetBtn) resetBtn.classList.toggle("hidden", count === 0);
+  }
+
+  function setFilterPopoverOpen(open) {
+    const pop = $("filter-popover");
+    const btn = $("filter-toggle-btn");
+    if (!pop || !btn) return;
+    if (open) {
+      setMoreMenuOpen(false);
+      setMobileCatMenuOpen(false);
+      setSortMenuOpen(false);
+    }
+    pop.classList.toggle("hidden", !open);
+    btn.setAttribute("aria-expanded", String(open));
+  }
+
+  function setMoreMenuOpen(open) {
+    const menu = $("more-views-menu");
+    const btn = $("more-views-btn");
+    if (!menu || !btn) return;
+    if (open) {
+      setFilterPopoverOpen(false);
+      setMobileCatMenuOpen(false);
+      setSortMenuOpen(false);
+    }
+    menu.classList.toggle("hidden", !open);
+    btn.setAttribute("aria-expanded", String(open));
+  }
+
+  function setMobileCatMenuOpen(open) {
+    const menu = $("mobile-cat-menu");
+    const btn = $("mobile-cat-btn");
+    if (!menu || !btn) return;
+    if (open) {
+      setFilterPopoverOpen(false);
+      setMoreMenuOpen(false);
+      setSortMenuOpen(false);
+    }
+    menu.classList.toggle("hidden", !open);
+    btn.setAttribute("aria-expanded", String(open));
+  }
+
+  function setSortMenuOpen(open) {
+    const menu = $("sort-menu");
+    const btn = $("sort-btn");
+    if (!menu || !btn) return;
+    if (open) {
+      setFilterPopoverOpen(false);
+      setMoreMenuOpen(false);
+      setMobileCatMenuOpen(false);
+    }
+    menu.classList.toggle("hidden", !open);
+    btn.setAttribute("aria-expanded", String(open));
+  }
+
+  function renderFacetMenuItems(items) {
+    return items
+      .map(
+        (item) => `
+      <button type="button" class="facet-item ${item.active ? "active" : ""}" data-facet-id="${escHtml(item.id)}" role="menuitem">
+        <span class="facet-item-left">
+          ${item.icon}
+          <span>${escHtml(item.name)}</span>
+        </span>
+        <span class="facet-count">${item.count}</span>
+      </button>
+    `
+      )
+      .join("");
+  }
+
+  function bindFacetMenuClicks(root, isVault, closeMobile) {
+    if (!root) return;
+    root.querySelectorAll("[data-facet-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const chosen = btn.dataset.facetId || "all";
+        if (isVault) {
+          state.vaultType = chosen;
+        } else {
+          state.category = chosen;
+          state.tags.clear();
+        }
+        if (closeMobile) setMobileCatMenuOpen(false);
+        resetPageLimit();
+        renderWorkspace();
+      });
+    });
+  }
+
+  function syncMobileCatTrigger(items) {
+    const activeItem = items.find((x) => x.active) || items[0];
+    if (!activeItem) return;
+    const iconEl = $("mobile-cat-icon");
+    const labelEl = $("mobile-cat-label");
+    if (iconEl) iconEl.innerHTML = activeItem.icon;
+    if (labelEl) labelEl.textContent = activeItem.name;
+  }
+
+  function renderCategoryBar() {
+    const bar = $("category-bar");
+    const vBar = $("vault-type-bar");
+    const mobileMenu = $("mobile-cat-menu");
+    const tagBar = $("tag-filter-bar");
+    const scopeGroup = $("scope-group");
+    const isVault = state.view === "vault";
+
+    if (bar) bar.classList.toggle("hidden", isVault);
+    if (tagBar) tagBar.classList.toggle("hidden", isVault);
+    if (scopeGroup) scopeGroup.classList.toggle("hidden", isVault);
+    if (vBar) vBar.classList.toggle("hidden", !isVault);
+
+    if (isVault) {
+      const baseRes = getFilteredResources(false);
+      const counts = new Map();
+      baseRes.forEach((r) => counts.set(r.type, (counts.get(r.type) || 0) + 1));
+
+      const items = VAULT_TYPES.map((vt) => ({
+        id: vt.id,
+        name: vt.name,
+        icon: VAULT_ICONS[vt.id] || VAULT_ICONS.all,
+        count: vt.id === "all" ? baseRes.length : counts.get(vt.id) || 0,
+        active: state.vaultType === vt.id,
+      }));
+      const html = renderFacetMenuItems(items);
+      if (vBar) {
+        vBar.innerHTML = html;
+        bindFacetMenuClicks(vBar, true, false);
+      }
+      if (mobileMenu) {
+        mobileMenu.innerHTML = html;
+        bindFacetMenuClicks(mobileMenu, true, true);
+      }
+      syncMobileCatTrigger(items);
+      return;
     }
 
-    grid.innerHTML = items
-      .map((s) => {
-        const variant = ["danger", "amber", "pine"].includes(s.variant) ? s.variant : "pine";
-        const badgeType = s.badge_type || (variant === "danger" ? "danger" : variant === "amber" ? "warning" : "success");
-        let leftControl = `<span class="mono">${escHtml(s.meta || "")}</span>`;
-        if (s.jump_view) {
-          leftControl = `<button type="button" class="inline-link-btn" data-jump-view="${escHtml(s.jump_view)}">${escHtml(s.jump_label || "查看全部")}</button>`;
-        } else if (s.copy_value) {
-          leftControl = `<button type="button" class="inline-copy-btn" data-copy-inline="${escHtml(s.copy_value)}">${escHtml(s.copy_label || "复制")}</button>`;
+    const baseEntries = getEntriesByBase(false);
+    const catCounts = new Map();
+    baseEntries.forEach((e) => catCounts.set(e.category, (catCounts.get(e.category) || 0) + 1));
+
+    const items = (state.data?.categories || []).map((c) => ({
+      id: c.id,
+      name: c.name,
+      icon: CAT_ICONS[c.id] || CAT_ICONS.all,
+      count: c.id === "all" ? baseEntries.length : catCounts.get(c.id) || 0,
+      active: state.category === c.id,
+    }));
+    const html = renderFacetMenuItems(items);
+    if (bar) {
+      bar.innerHTML = html;
+      bindFacetMenuClicks(bar, false, false);
+    }
+    if (mobileMenu) {
+      mobileMenu.innerHTML = html;
+      bindFacetMenuClicks(mobileMenu, false, true);
+    }
+    syncMobileCatTrigger(items);
+
+    const entriesForTags =
+      state.category === "all"
+        ? baseEntries
+        : baseEntries.filter((e) => e.category === state.category);
+    const tagFreq = new Map();
+    entriesForTags.forEach((e) => {
+      (e.tags || []).forEach((t) => {
+        tagFreq.set(t, (tagFreq.get(t) || 0) + 1);
+      });
+    });
+
+    const topTags = [...tagFreq.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 12);
+
+    for (const st of [...state.tags].reverse()) {
+      if (!topTags.some(([t]) => t === st)) {
+        topTags.unshift([st, tagFreq.get(st) || 0]);
+      }
+    }
+
+    const tagsWrap = $("tag-pills");
+    if (tagsWrap) {
+      tagsWrap.innerHTML = topTags
+        .map(([t, cnt]) => {
+          const active = state.tags.has(t);
+          return `<button type="button" class="tag-pill ${active ? "active" : ""}" data-tag="${escHtml(t)}" aria-pressed="${active}">#${escHtml(t)} <span class="tag-count">${cnt}</span></button>`;
+        })
+        .join("");
+
+      tagsWrap.querySelectorAll("[data-tag]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const chosen = btn.dataset.tag;
+          if (!chosen) return;
+          if (state.tags.has(chosen)) state.tags.delete(chosen);
+          else state.tags.add(chosen);
+          resetPageLimit();
+          renderWorkspace();
+        });
+      });
+    }
+  }
+
+  /* ==================== FILTERING & SORTING ==================== */
+  function getEntriesByBase(includeCatAndTag = true) {
+    return (state.data?.entries || []).filter((e) => {
+      if (state.group !== "all" && e.group !== state.group) return false;
+      if (state.scope === "active" && !e.active) return false;
+      if (state.scope === "saved" && !state.bookmarks.has(e.id)) return false;
+      if (includeCatAndTag) {
+        if (state.category !== "all" && e.category !== state.category) return false;
+        if (state.tags.size > 0 && !(e.tags || []).some((t) => state.tags.has(t))) return false;
+      }
+      return true;
+    });
+  }
+
+  function sortEntries(list) {
+    const arr = [...list];
+    if (state.sort === "newest") {
+      arr.sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.priority || 0) - (a.priority || 0));
+    } else if (state.sort === "oldest") {
+      arr.sort((a, b) => (a.date || "").localeCompare(b.date || "") || (b.priority || 0) - (a.priority || 0));
+    } else {
+      arr.sort((a, b) => {
+        const featDiff = (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
+        if (featDiff !== 0) return featDiff;
+        const priDiff = (b.priority || 0) - (a.priority || 0);
+        if (priDiff !== 0) return priDiff;
+        return (b.date || "").localeCompare(a.date || "");
+      });
+    }
+    return arr;
+  }
+
+  function getFilteredResources(includeType = true) {
+    const arr = (state.data?.resources || []).filter((r) => {
+      if (state.group !== "all" && r.group !== state.group) return false;
+      if (includeType && state.vaultType !== "all" && r.type !== state.vaultType) return false;
+      return true;
+    });
+
+    if (state.sort === "oldest") {
+      arr.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+    } else {
+      arr.sort((a, b) => (b.date || "").localeCompare(a.date || "") || (a.title || "").localeCompare(b.title || ""));
+    }
+    return arr;
+  }
+
+  function getFilteredMatrixRows() {
+    return state.data?.tool_matrix || [];
+  }
+
+  function resetPageLimit() {
+    if (state.view === "vault") state.limit = VAULT_PAGE_SIZE;
+    else if (state.layout === "almanac") state.limit = ALMANAC_PAGE_SIZE;
+    else state.limit = GALLERY_PAGE_SIZE;
+  }
+
+  /* ==================== HELPERS FOR CLEAN INLINE UI ==================== */
+  function groupInlineHtml(groupId) {
+    const grp = state.groupMap.get(groupId);
+    const accent = grp?.accent || "pine";
+    const label = grp?.short || groupId;
+    return `<span class="group-inline"><span class="group-dot dot-${escHtml(accent)}"></span><span>${escHtml(label)}</span></span>`;
+  }
+
+  function statusInlineHtml(text, type) {
+    const t = ["danger", "warning", "success", "info", "muted"].includes(type) ? type : "info";
+    const icon = t === "danger" ? ICONS.alert : `<span class="status-dot"></span>`;
+    return `<span class="status-inline status-${t}">${icon}<span>${escHtml(text || "有效")}</span></span>`;
+  }
+
+  /* ==================== WORKSPACE RENDERING ==================== */
+  function syncViewAndScopeUI() {
+    document.querySelectorAll("[data-view]").forEach((el) => {
+      const active = el.dataset.view === state.view;
+      el.classList.toggle("active", active);
+      if (el.hasAttribute("aria-selected")) {
+        el.setAttribute("aria-selected", String(active));
+      }
+    });
+
+    document.querySelectorAll("[data-layout]").forEach((btn) => {
+      const active = btn.dataset.layout === state.layout;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+
+    const isSecondaryView = state.view === "matrix" || state.view === "pulse";
+    const moreBtn = $("more-views-btn");
+    const moreLbl = $("more-views-label");
+    if (moreBtn) moreBtn.classList.toggle("active", isSecondaryView);
+    if (moreLbl) {
+      moreLbl.textContent =
+        state.view === "pulse" ? "活跃趋势" : state.view === "matrix" ? "选型矩阵" : "更多";
+    }
+
+    const shell = $("app-shell");
+    if (shell) shell.classList.toggle("is-fullwidth", isSecondaryView);
+
+    const workspaceTop = $("workspace-top");
+    if (workspaceTop) workspaceTop.classList.toggle("hidden", isSecondaryView);
+
+    const layoutSwitch = $("layout-switcher");
+    if (layoutSwitch) layoutSwitch.classList.toggle("hidden", state.view !== "archive");
+
+    const filterWrap = $("filter-popover-wrap");
+    if (filterWrap) filterWrap.classList.toggle("hidden", isSecondaryView);
+    if (isSecondaryView) {
+      setFilterPopoverOpen(false);
+      setMobileCatMenuOpen(false);
+      setSortMenuOpen(false);
+    }
+
+    const sortWrap = $("sort-menu-wrap");
+    if (sortWrap) sortWrap.classList.toggle("hidden", isSecondaryView);
+    const sortLabels = { priority: "默认", newest: "最新", oldest: "最早" };
+    if ($("sort-label")) $("sort-label").textContent = sortLabels[state.sort] || "默认";
+    document.querySelectorAll("[data-sort]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.sort === state.sort);
+    });
+
+    document.querySelectorAll(".scope-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.scope === state.scope);
+    });
+
+    updateFilterPopoverMeta();
+    updateSavedBadge();
+  }
+
+  function renderWorkspace() {
+    if (!state.data) return;
+    syncViewAndScopeUI();
+
+    const feed = $("archive-feed");
+    const emptyEl = $("empty-state");
+    const loadWrap = $("load-more-wrap");
+    const loadBtn = $("load-more-btn");
+    if (!feed) return;
+
+    if (state.view === "pulse") {
+      if (emptyEl) emptyEl.classList.add("hidden");
+      if (loadWrap) loadWrap.classList.add("hidden");
+      renderPulseView(feed);
+      return;
+    }
+
+    if (state.view === "matrix") {
+      const rows = getFilteredMatrixRows();
+      if (loadWrap) loadWrap.classList.add("hidden");
+
+      if (!rows.length) {
+        feed.innerHTML = "";
+        if (emptyEl) emptyEl.classList.remove("hidden");
+        return;
+      }
+
+      if (emptyEl) emptyEl.classList.add("hidden");
+      renderMatrixView(feed, rows);
+      return;
+    }
+
+    renderGroupRibbon();
+    renderCategoryBar();
+
+    if (state.view === "vault") {
+      const list = getFilteredResources(true);
+
+      if (!list.length) {
+        feed.innerHTML = "";
+        if (emptyEl) emptyEl.classList.remove("hidden");
+        if (loadWrap) loadWrap.classList.add("hidden");
+        return;
+      }
+
+      if (emptyEl) emptyEl.classList.add("hidden");
+      const visible = list.slice(0, state.limit);
+      renderVaultView(feed, visible);
+
+      if (loadWrap && loadBtn) {
+        const remaining = list.length - visible.length;
+        loadWrap.classList.toggle("hidden", remaining <= 0);
+        if (remaining > 0) {
+          loadBtn.textContent = `加载更多（+${remaining}）`;
         }
+      }
+      return;
+    }
+
+    let entries = sortEntries(getEntriesByBase(true));
+    if (state.layout === "chronicle" && state.sort === "priority") {
+      entries = [...entries].sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.priority || 0) - (a.priority || 0));
+    }
+
+    state.drawerOrder = entries.map((e) => e.id);
+
+    if (!entries.length) {
+      feed.innerHTML = "";
+      if (emptyEl) emptyEl.classList.remove("hidden");
+      if (loadWrap) loadWrap.classList.add("hidden");
+      return;
+    }
+
+    if (emptyEl) emptyEl.classList.add("hidden");
+
+    const visible = state.layout === "chronicle" ? entries : entries.slice(0, state.limit);
+    if (state.layout === "almanac") {
+      renderAlmanacView(feed, visible);
+    } else if (state.layout === "chronicle") {
+      renderChronicleView(feed, visible);
+    } else {
+      renderGalleryView(feed, visible);
+    }
+
+    if (loadWrap && loadBtn) {
+      const remaining = state.layout === "chronicle" ? 0 : entries.length - visible.length;
+      loadWrap.classList.toggle("hidden", remaining <= 0);
+      if (remaining > 0) {
+        loadBtn.textContent = `加载更多（+${remaining}）`;
+      }
+    }
+  }
+
+  function renderGalleryView(container, list) {
+    container.innerHTML = `<div class="cards-grid">${list
+      .map((e) => {
+        const isSaved = state.bookmarks.has(e.id);
+        const catName = state.catMap.get(e.category)?.name || e.category;
+        const linksHtml = (e.links || [])
+          .slice(0, 2)
+          .map((lnk) => {
+            const href = safeUrl(lnk.url);
+            if (!href) return "";
+            return `<a class="inline-ext-link" href="${escHtml(href)}" target="_blank" rel="noopener noreferrer" title="${escHtml(lnk.label || "打开")}">${escHtml(lnk.label || "链接")}${ICONS.arrowUpRight}</a>`;
+          })
+          .join("");
+        const displayTags = [...new Set([catName, ...(e.tags || [])].filter(Boolean))].slice(0, 5);
+        const tagsHtml = displayTags
+          .map((t) => `<span class="mini-tag">#${escHtml(t)}</span>`)
+          .join("");
 
         return `
-          <article class="spot-card spot-${variant}" data-open-id="${escHtml(s.entry_id)}" tabindex="0">
-            <div class="spot-top">
-              <span class="mono spot-code">${escHtml(s.kicker || "")}</span>
-              <span class="seal-stamp seal-${escHtml(badgeType)}">${escHtml(s.badge || "置顶")}</span>
+          <article class="dossier-card ${e.active ? "" : "is-archived"}" data-open-entry="${escHtml(e.id)}" tabindex="0">
+            <div class="card-body">
+              <div class="card-header">
+                <div class="card-id-wrap">
+                  ${groupInlineHtml(e.group)}
+                </div>
+                <div class="card-header-right">
+                  ${statusInlineHtml(e.status, e.status_type)}
+                  <button type="button" class="icon-btn ${isSaved ? "saved" : ""}" data-bookmark-id="${escHtml(e.id)}" title="${isSaved ? "取消收藏" : "收藏"}" aria-label="收藏">
+                    ${ICONS.bookmark}
+                  </button>
+                </div>
+              </div>
+
+              <h3 class="dossier-title">${escHtml(e.title)}</h3>
+              <p class="dossier-summary">${escHtml(e.summary)}</p>
             </div>
-            <h3>${escHtml(s.title || "")}</h3>
-            <p>${escHtml(s.summary || "")}</p>
-            <div class="spot-footer">
-              ${leftControl}
-              <span class="spot-cta">${escHtml(s.cta || "查阅档案 →")}</span>
+
+            <div class="card-tags">${tagsHtml}</div>
+
+            <div class="card-actions">
+              <div class="card-action-icons">${linksHtml}</div>
+              <span class="card-date">${escHtml(e.date || "")}</span>
             </div>
           </article>
         `;
       })
-      .join("");
+      .join("")}</div>`;
 
-    grid.querySelectorAll("[data-copy-inline]").forEach((btn) => {
+    bindFeedCardEvents(container);
+  }
+
+  function renderAlmanacView(container, list) {
+    container.innerHTML = `
+      <div class="table-wrap">
+        <table class="clean-table almanac-table">
+          <thead>
+            <tr>
+              <th>来源 / 分类</th>
+              <th>标题与摘要</th>
+              <th>状态</th>
+              <th>日期</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list
+              .map((e) => {
+                const isSaved = state.bookmarks.has(e.id);
+                const catName = state.catMap.get(e.category)?.name || e.category;
+                return `
+                  <tr class="almanac-row" data-open-entry="${escHtml(e.id)}">
+                    <td>
+                      <div class="almanac-source">
+                        ${groupInlineHtml(e.group)}
+                        <span class="almanac-cat">${escHtml(catName)}</span>
+                      </div>
+                    </td>
+                    <td>
+                      <span class="almanac-title">${escHtml(e.title)}</span>
+                      <span class="almanac-sub">${escHtml(e.summary)}</span>
+                    </td>
+                    <td>${statusInlineHtml(e.status || "参考", e.status_type)}</td>
+                    <td><span class="mono almanac-date">${escHtml(e.date || "")}</span></td>
+                    <td>
+                      <div class="almanac-actions">
+                        <button type="button" class="icon-btn ${isSaved ? "saved" : ""}" data-bookmark-id="${escHtml(e.id)}" title="收藏" aria-label="收藏">
+                          ${ICONS.bookmark}
+                        </button>
+                        <button type="button" class="icon-btn" data-open-entry="${escHtml(e.id)}" title="打开" aria-label="打开">
+                          ${ICONS.arrowRight}
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                `;
+              })
+              .join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    bindFeedCardEvents(container);
+  }
+
+  function renderVaultView(container, list) {
+    container.innerHTML = `<div class="vault-grid">${list
+      .map((r) => {
+        const vm = VAULT_META[r.type] || { label: r.type, status: "muted" };
+        const icon = VAULT_ICONS[r.type] || VAULT_ICONS.file;
+        const href = safeUrl(r.url);
+        const copyVal = href || r.title;
+        const linkPart = href
+          ? `<a class="inline-ext-link" href="${escHtml(href)}" target="_blank" rel="noopener noreferrer" title="打开链接">${escHtml(r.host || "打开")}${ICONS.arrowUpRight}</a>`
+          : `<span class="vault-host-plain">${escHtml(r.host || "群文件")}</span>`;
+        return `
+          <article class="vault-card">
+            <div class="vault-body">
+              <div class="vault-top">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span class="vault-type-badge status-${vm.status}" title="${escHtml(vm.label)}" aria-label="${escHtml(vm.label)}">${icon}</span>
+                  ${groupInlineHtml(r.group)}
+                </div>
+                <span class="card-date">${escHtml(r.date || "")}</span>
+              </div>
+              <h3 class="vault-title">${escHtml(r.title)}</h3>
+            </div>
+
+            <div class="vault-footer">
+              ${linkPart}
+              <button type="button" class="icon-btn" data-copy-raw="${escHtml(copyVal)}" title="${href ? "复制链接" : "复制名称"}" aria-label="复制">
+                ${ICONS.copy}
+              </button>
+            </div>
+          </article>
+        `;
+      })
+      .join("")}</div>`;
+
+    container.querySelectorAll("[data-copy-raw]").forEach((btn) => {
       btn.addEventListener("click", (ev) => {
         ev.stopPropagation();
-        const val = btn.dataset.copyInline || "";
-        copyText(val, `已复制 ${val}`);
-      });
-    });
-
-    grid.querySelectorAll("[data-jump-view]").forEach((btn) => {
-      btn.addEventListener("click", (ev) => {
-        ev.stopPropagation();
-        state.view = btn.dataset.jumpView || "vault";
-        resetPageLimit();
-        renderWorkspace();
-        $("workspace-top")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      });
-    });
-
-    grid.querySelectorAll(".spot-card[data-open-id]").forEach((card) => {
-      const openSpot = () => openDrawer(card.dataset.openId);
-      card.addEventListener("click", (ev) => {
-        if (ev.target.closest("button")) return;
-        openSpot();
-      });
-      card.addEventListener("keydown", (ev) => {
-        if (ev.key === "Enter" || ev.key === " ") {
-          ev.preventDefault();
-          openSpot();
-        }
+        copyText(btn.dataset.copyRaw || "", btn);
       });
     });
   }
 
-  function hydrateHeroAndMeta() {
-    const { meta, groups, entries, resources, daily_series } = state.data;
-    const totalRaw = meta.total_records_all ?? meta.total_records_4groups ?? 0;
+  function renderChronicleView(container, list) {
+    container.innerHTML = `<div class="timeline-list">${list
+      .map((e) => {
+        const catName = state.catMap.get(e.category)?.name || e.category;
+        const bullets = (e.details || [])
+          .slice(0, 3)
+          .map((d) => `<li>${escHtml(d)}</li>`)
+          .join("");
+        return `
+          <article class="timeline-item" data-open-entry="${escHtml(e.id)}" tabindex="0">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-head">
+              <div class="card-id-wrap">
+                <span class="card-date" style="font-weight:500;color:var(--text);">${escHtml(e.date || "")}</span>
+                ${groupInlineHtml(e.group)}
+                <span>${escHtml(catName)}</span>
+              </div>
+              ${statusInlineHtml(e.status || "归档", e.status_type)}
+            </div>
+            <h3>${escHtml(e.title)}</h3>
+            <p style="margin:0;color:var(--text-muted);font-size:13.5px;">${escHtml(e.summary)}</p>
+            ${bullets ? `<ul class="timeline-bullets">${bullets}</ul>` : ""}
+          </article>
+        `;
+      })
+      .join("")}</div>`;
 
-    if ($("edition-vol") && meta.edition) $("edition-vol").textContent = meta.edition;
-    if ($("edition-sub") && meta.edition_sub) $("edition-sub").textContent = meta.edition_sub;
-    if ($("edition-records")) {
-      $("edition-records").textContent = `${formatNum(totalRaw)} RECORDS MINED`;
-    }
-    if ($("edition-updated") && meta.last_updated) {
-      $("edition-updated").textContent = `UPDATED ${meta.last_updated.slice(5)}`;
-    }
-    if ($("site-title") && meta.title) $("site-title").textContent = meta.title;
-    if ($("site-subtitle") && meta.subtitle) $("site-subtitle").textContent = meta.subtitle;
-    if ($("hero-watermark") && meta.hero_watermark) $("hero-watermark").textContent = meta.hero_watermark;
-    if ($("hero-kicker") && meta.hero_kicker) $("hero-kicker").textContent = meta.hero_kicker;
-    if ($("hero-headline") && meta.hero_headline) {
-      const parts = String(meta.hero_headline).split("\n");
-      $("hero-headline").innerHTML = parts.map((p) => escHtml(p)).join("<br />");
-    }
-    if ($("site-desc") && meta.description) $("site-desc").textContent = meta.description;
-    if ($("matrix-title") && meta.matrix_title) $("matrix-title").textContent = meta.matrix_title;
-    if ($("footer-title") && meta.title) $("footer-title").textContent = meta.title;
-    if ($("footer-desc") && meta.footer_desc) $("footer-desc").textContent = meta.footer_desc;
+    bindFeedCardEvents(container);
+  }
 
-    if ($("kpi-entries")) $("kpi-entries").textContent = formatNum(entries.length);
-    if ($("kpi-resources")) $("kpi-resources").textContent = formatNum(resources.length);
-    if ($("kpi-records")) $("kpi-records").textContent = formatNum(totalRaw);
-    if ($("kpi-groups")) {
-      $("kpi-groups").textContent = meta.kpi_sources_label || `${groups.length} 路来源`;
+  function renderMatrixView(container, rows) {
+    container.innerHTML = `
+      <div class="table-wrap">
+        <table class="clean-table matrix-table">
+          <thead>
+            <tr>
+              <th>场景</th>
+              <th>首选方案</th>
+              <th>备选方案</th>
+              <th>避坑提示</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows
+              .map((r) => {
+                const isHit = Boolean(state.highlightMatrixScenario && r.scenario === state.highlightMatrixScenario);
+                return `
+              <tr${isHit ? ' data-highlight="true"' : ""}>
+                <td>${escHtml(r.scenario)}</td>
+                <td data-label="首选"><strong>${escHtml(r.recommend)}</strong></td>
+                <td data-label="备选">${escHtml(r.alternative)}</td>
+                <td data-label="避坑">${escHtml(r.caveat)}</td>
+              </tr>
+            `;
+              })
+              .join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    const hitRow = container.querySelector('tr[data-highlight="true"]');
+    if (hitRow) {
+      requestAnimationFrame(() => {
+        hitRow.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    }
+  }
+
+  /* ==================== PULSE CHART VIEW ==================== */
+  function renderPulseView(container) {
+    const series = state.data?.daily_series || [];
+    if (!series.length) {
+      container.innerHTML = `<div class="empty-state"><p>暂无活跃趋势数据</p></div>`;
+      return;
     }
 
-    if ($("nav-vault-badge")) $("nav-vault-badge").textContent = String(resources.length);
-    if ($("vault-tab-count")) $("vault-tab-count").textContent = String(resources.length);
-    if ($("cmd-input")) {
-      $("cmd-input").placeholder = `搜索全部 ${entries.length} 份档案 + ${resources.length} 项论文/GitHub/工具库（支持 ↑↓ 回车直达）...`;
-    }
-
-    const peakDay = daily_series.reduce(
-      (best, d, i) => (!best || d.member_messages > best.val ? { idx: i, val: d.member_messages } : best),
+    const peakDay = series.reduce(
+      (best, d) => (!best || d.member_messages > best.member_messages ? d : best),
       null
     );
-    if ($("pulse-peak-tag") && peakDay) {
-      $("pulse-peak-tag").textContent = `PEAK ${formatNum(peakDay.val)}`;
-    }
-    state.selectedPulseIdx = peakDay ? peakDay.idx : Math.max(0, daily_series.length - 1);
+    const axisDates = [
+      series[0]?.date?.slice(5) || "",
+      series[Math.floor(series.length * 0.25)]?.date?.slice(5) || "",
+      series[Math.floor(series.length * 0.5)]?.date?.slice(5) || "",
+      series[Math.floor(series.length * 0.75)]?.date?.slice(5) || "",
+      series[series.length - 1]?.date?.slice(5) || "",
+    ];
+    const milestones = series
+      .map((d, i) => ({ d, i }))
+      .filter((x) => x.d.milestone || x.d.is_peak)
+      .reverse();
 
-    const axis = meta.pulse_axis;
-    if (Array.isArray(axis) && axis.length && $("pulse-axis")) {
-      $("pulse-axis").innerHTML = axis.map((lbl) => `<span>${escHtml(lbl)}</span>`).join("");
-    }
+    container.innerHTML = `
+      <div class="pulse-view">
+        <div class="pulse-panel">
+          <div class="pulse-head">
+            <h2>${series.length} 日活跃曲线</h2>
+            ${peakDay ? `<span class="mono pulse-peak-tag">峰值 ${formatNum(peakDay.member_messages)}</span>` : ""}
+          </div>
 
-    updateSavedBadge();
+          <div>
+            <svg id="pulse-svg" viewBox="0 0 560 176" preserveAspectRatio="none" role="img" aria-label="每日消息趋势"></svg>
+            <div class="pulse-axis mono">
+              ${axisDates.map((d) => `<span>${escHtml(d)}</span>`).join("")}
+            </div>
+          </div>
+
+          <div class="pulse-readout">
+            <div class="readout-top">
+              <span class="mono readout-date" id="readout-date">--</span>
+              <div class="readout-nums mono">
+                <span id="readout-msgs">--</span>
+                <span id="readout-active">--</span>
+              </div>
+            </div>
+            <p class="readout-milestone" id="readout-milestone"></p>
+          </div>
+        </div>
+
+        <aside class="milestone-panel">
+          <div class="milestone-panel-title">关键节点 (${milestones.length})</div>
+          ${milestones
+            .map(
+              ({ d, i }) => `
+            <button type="button" class="milestone-item ${state.selectedPulseIdx === i ? "active" : ""}" data-ms-idx="${i}">
+              <div class="milestone-item-top">
+                <span>${escHtml(d.date)}</span>
+                <span>${formatNum(d.member_messages)} 条</span>
+              </div>
+              <div class="milestone-item-text">${escHtml(d.milestone || "活跃峰值")}</div>
+            </button>
+          `
+            )
+            .join("")}
+        </aside>
+      </div>
+    `;
+
+    drawPulseSvg();
+
+    container.querySelectorAll("[data-ms-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectPulseDay(Number(btn.dataset.msIdx));
+      });
+    });
   }
 
-  /* ==================== 50-DAY DUAL-LAYER SVG PULSE OBSERVATORY ==================== */
-  function renderPulseChart() {
+  function drawPulseSvg() {
     const svg = $("pulse-svg");
     const series = state.data?.daily_series || [];
     if (!svg || !series.length) return;
@@ -399,6 +1077,7 @@
       const y = baseY - ratio * (chartH - 6);
       return { x, y, d, i };
     });
+    state.pulsePts = pts;
 
     function buildSmoothPath(points) {
       if (points.length === 1) return `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
@@ -450,7 +1129,7 @@
     const hitHtml = pts
       .map((p) => {
         const hx = padL + p.i * step;
-        return `<rect class="pulse-hit" data-hit-idx="${p.i}" x="${hx.toFixed(1)}" y="0" width="${step.toFixed(1)}" height="${H_VIEW}" fill="transparent" tabindex="0" role="button" aria-label="${escHtml(p.d.date)} ${p.d.member_messages}条消息" />`;
+        return `<rect class="pulse-hit" data-hit-idx="${p.i}" x="${hx.toFixed(1)}" y="0" width="${step.toFixed(1)}" height="${H_VIEW}" fill="transparent" tabindex="0" role="button" aria-label="${escHtml(p.d.date)} ${p.d.member_messages}条" />`;
       })
       .join("");
 
@@ -464,7 +1143,7 @@
         </linearGradient>
       </defs>
       ${gridHtml}
-      <line x1="${padL}" y1="${baseY}" x2="${W_VIEW - padR}" y2="${baseY}" stroke="var(--border-strong)" stroke-width="1" />
+      <line x1="${padL}" y1="${baseY}" x2="${W_VIEW - padR}" y2="${baseY}" stroke="var(--border)" stroke-width="1" />
       <path d="${areaPath}" fill="url(#pulseAreaGrad)" pointer-events="none" />
       ${barsHtml}
       <path d="${linePath}" fill="none" stroke="var(--accent-pine)" stroke-width="1.8" stroke-linejoin="round" pointer-events="none" />
@@ -477,32 +1156,32 @@
 
     svg.querySelectorAll(".pulse-hit").forEach((el) => {
       const idx = Number(el.dataset.hitIdx);
-      el.addEventListener("mouseenter", () => selectPulseDay(idx, pts));
-      el.addEventListener("focus", () => selectPulseDay(idx, pts));
-      el.addEventListener("click", () => selectPulseDay(idx, pts));
+      el.addEventListener("mouseenter", () => selectPulseDay(idx));
+      el.addEventListener("focus", () => selectPulseDay(idx));
+      el.addEventListener("click", () => selectPulseDay(idx));
     });
 
-    selectPulseDay(state.selectedPulseIdx, pts);
+    selectPulseDay(state.selectedPulseIdx);
   }
 
-  function selectPulseDay(idx, ptsCache) {
+  function selectPulseDay(idx) {
     const series = state.data?.daily_series || [];
     if (!series[idx]) return;
     state.selectedPulseIdx = idx;
     const item = series[idx];
 
     if ($("readout-date")) $("readout-date").textContent = item.date;
-    if ($("readout-msgs")) $("readout-msgs").textContent = `${formatNum(item.member_messages)} 条成员消息`;
+    if ($("readout-msgs")) $("readout-msgs").textContent = `${formatNum(item.member_messages)} 条消息`;
     if ($("readout-active")) $("readout-active").textContent = `${item.active_accounts} 人活跃`;
-    if ($("readout-milestone")) {
-      $("readout-milestone").textContent =
-        item.milestone || `日常交流日：成员消息 ${item.member_messages} 条，含系统记录共 ${item.total_records} 条。`;
+
+    const msEl = $("readout-milestone");
+    if (msEl) {
+      msEl.textContent = item.milestone || "";
+      msEl.classList.toggle("hidden", !item.milestone);
     }
 
-    const svg = $("pulse-svg");
-    if (!svg) return;
-    if (ptsCache && ptsCache[idx]) {
-      const pt = ptsCache[idx];
+    const pt = state.pulsePts[idx];
+    if (pt) {
       const line = $("pulse-crosshair");
       const halo = $("pulse-active-halo");
       const dot = $("pulse-active-dot");
@@ -520,610 +1199,24 @@
       }
     }
 
-    svg.querySelectorAll(".pulse-bar").forEach((bar) => {
-      const bIdx = Number(bar.dataset.pulseIdx);
-      const isPeak = Boolean(series[bIdx]?.is_peak);
-      if (bIdx === idx) {
-        bar.setAttribute("fill", "var(--accent-seal)");
-        bar.setAttribute("fill-opacity", "0.86");
-      } else {
-        bar.setAttribute("fill", isPeak ? "var(--accent-seal)" : "var(--accent-pine)");
-        bar.setAttribute("fill-opacity", isPeak ? "0.42" : "0.22");
-      }
-    });
-  }
-
-  /* ==================== SOURCE RIBBON ==================== */
-  function renderGroupRibbon() {
-    const container = $("group-ribbon");
-    if (!container || !state.data) return;
-
-    const { entries, resources, groups, meta } = state.data;
-    const isVault = state.view === "vault";
-    const totalRaw = meta.total_records_all ?? meta.total_records_4groups ?? 0;
-
-    const entryCounts = new Map();
-    const resCounts = new Map();
-    entries.forEach((e) => entryCounts.set(e.group, (entryCounts.get(e.group) || 0) + 1));
-    resources.forEach((r) => resCounts.set(r.group, (resCounts.get(r.group) || 0) + 1));
-
-    const pills = [
-      {
-        id: "all",
-        name: "全部来源",
-        accent: "all",
-        count: isVault ? resources.length : entries.length,
-        countUnit: isVault ? "项资源" : "份档案",
-        metaText: `${formatNum(totalRaw)} 条示例记录 · 全量互通`,
-      },
-      ...groups.map((g) => ({
-        id: g.id,
-        name: g.short,
-        accent: g.accent || "pine",
-        count: isVault ? resCounts.get(g.id) || 0 : entryCounts.get(g.id) || 0,
-        countUnit: isVault ? "项资源" : "份档案",
-        metaText: g.members
-          ? `${g.window} · ${formatNum(g.records)} 条 · ${g.members}人`
-          : `${g.window} · ${formatNum(g.records)} 条 · 匿名脱敏`,
-      })),
-    ];
-
-    container.innerHTML = pills
-      .map(
-        (p) => `
-      <button type="button" class="group-pill-card ${state.group === p.id ? "active" : ""}" data-group-id="${escHtml(p.id)}">
-        <div class="gp-top">
-          <span class="gp-name-wrap">
-            <span class="group-dot dot-${escHtml(p.accent)}"></span>
-            <span>${escHtml(p.name)}</span>
-          </span>
-          <span class="gp-count">${p.count} ${p.countUnit}</span>
-        </div>
-        <div class="gp-meta">${escHtml(p.metaText)}</div>
-      </button>
-    `
-      )
-      .join("");
-
-    container.querySelectorAll(".group-pill-card").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.group = btn.dataset.groupId || "all";
-        state.tag = "all";
-        resetPageLimit();
-        renderGroupRibbon();
-        renderWorkspace();
-      });
-    });
-  }
-
-  /* ==================== 8-SCENARIO TOOL MATRIX ==================== */
-  function renderMatrix() {
-    const tbody = $("matrix-tbody");
-    if (!tbody || !state.data) return;
-    const rows = state.data.tool_matrix || [];
-    tbody.innerHTML = rows
-      .map(
-        (r) => `
-      <tr>
-        <td>${escHtml(r.scenario)}</td>
-        <td><strong>${escHtml(r.recommend)}</strong></td>
-        <td>${escHtml(r.alternative)}</td>
-        <td>${escHtml(r.caveat)}</td>
-        <td class="mono">${escHtml(r.source)}</td>
-      </tr>
-    `
-      )
-      .join("");
-  }
-
-  function setMatrixExpanded(open) {
-    const body = $("matrix-body");
-    const chevron = $("matrix-chevron");
-    const tBtn = $("matrix-toggle-btn");
-    const nBtn = $("nav-matrix-btn");
-    if (!body) return;
-    body.classList.toggle("hidden", !open);
-    if (chevron) chevron.textContent = open ? "收起矩阵 −" : "展开矩阵 +";
-    if (tBtn) tBtn.setAttribute("aria-expanded", String(open));
-    if (nBtn) nBtn.setAttribute("aria-expanded", String(open));
-  }
-
-  /* ==================== FILTERING & SORTING ==================== */
-  function entryMatchesText(e, q) {
-    if (!q) return true;
-    const hay = [
-      e.code,
-      e.title,
-      e.summary,
-      e.caveat,
-      e.status,
-      e.source,
-      e.date,
-      ...(e.details || []),
-      ...(e.tags || []),
-      state.groupMap.get(e.group)?.name || "",
-      state.groupMap.get(e.group)?.short || "",
-    ]
-      .join(" ")
-      .toLowerCase();
-    return q.split(/\s+/).filter(Boolean).every((tok) => hay.includes(tok));
-  }
-
-  function getEntriesByBase(includeCatAndTag = true) {
-    const q = state.query.trim().toLowerCase();
-    return (state.data?.entries || []).filter((e) => {
-      if (state.group !== "all" && e.group !== state.group) return false;
-      if (state.scope === "active" && !e.active) return false;
-      if (state.scope === "saved" && !state.bookmarks.has(e.id)) return false;
-      if (!entryMatchesText(e, q)) return false;
-      if (includeCatAndTag) {
-        if (state.category !== "all" && e.category !== state.category) return false;
-        if (state.tag !== "all" && !(e.tags || []).includes(state.tag)) return false;
-      }
-      return true;
-    });
-  }
-
-  function sortEntries(list) {
-    const arr = [...list];
-    if (state.sort === "newest") {
-      arr.sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.priority || 0) - (a.priority || 0));
-    } else if (state.sort === "oldest") {
-      arr.sort((a, b) => (a.date || "").localeCompare(b.date || "") || (b.priority || 0) - (a.priority || 0));
-    } else {
-      arr.sort((a, b) => {
-        const featDiff = (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
-        if (featDiff !== 0) return featDiff;
-        const priDiff = (b.priority || 0) - (a.priority || 0);
-        if (priDiff !== 0) return priDiff;
-        return (b.date || "").localeCompare(a.date || "");
-      });
-    }
-    return arr;
-  }
-
-  function getFilteredResources(includeType = true) {
-    const q = state.query.trim().toLowerCase();
-    const arr = (state.data?.resources || []).filter((r) => {
-      if (state.group !== "all" && r.group !== state.group) return false;
-      if (includeType && state.vaultType !== "all" && r.type !== state.vaultType) return false;
-      if (q) {
-        const hay = [
-          r.title,
-          r.host,
-          r.url,
-          r.source,
-          r.type,
-          r.date,
-          state.groupMap.get(r.group)?.short || "",
-        ]
-          .join(" ")
-          .toLowerCase();
-        if (!q.split(/\s+/).filter(Boolean).every((tok) => hay.includes(tok))) return false;
-      }
-      return true;
-    });
-
-    if (state.sort === "oldest") {
-      arr.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
-    } else {
-      arr.sort((a, b) => (b.date || "").localeCompare(a.date || "") || (a.title || "").localeCompare(b.title || ""));
-    }
-    return arr;
-  }
-
-  function resetPageLimit() {
-    if (state.view === "vault") state.limit = VAULT_PAGE_SIZE;
-    else if (state.view === "almanac") state.limit = ALMANAC_PAGE_SIZE;
-    else state.limit = GALLERY_PAGE_SIZE;
-  }
-
-  /* ==================== CATEGORY, VAULT TYPE & TAG STRIPS ==================== */
-  function renderCategoryBar() {
-    const bar = $("category-bar");
-    const vBar = $("vault-type-bar");
-    const tagBar = $("tag-filter-bar");
-    const isVault = state.view === "vault";
-
-    if (bar) bar.classList.toggle("hidden", isVault);
-    if (tagBar) tagBar.classList.toggle("hidden", isVault);
-    if (vBar) vBar.classList.toggle("hidden", !isVault);
-
-    if (isVault) {
-      const baseRes = getFilteredResources(false);
-      const counts = new Map();
-      baseRes.forEach((r) => counts.set(r.type, (counts.get(r.type) || 0) + 1));
-
-      if (vBar) {
-        vBar.innerHTML = VAULT_TYPES.map((vt) => {
-          const c = vt.id === "all" ? baseRes.length : counts.get(vt.id) || 0;
-          return `
-            <button type="button" class="cat-tab ${state.vaultType === vt.id ? "active" : ""}" data-vtype="${escHtml(vt.id)}">
-              <span>${escHtml(vt.name)}</span>
-              <span class="cat-count">${c}</span>
-            </button>
-          `;
-        }).join("");
-
-        vBar.querySelectorAll("[data-vtype]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            state.vaultType = btn.dataset.vtype || "all";
-            resetPageLimit();
-            renderWorkspace();
-          });
-        });
-      }
-      return;
-    }
-
-    const baseEntries = getEntriesByBase(false);
-    const catCounts = new Map();
-    baseEntries.forEach((e) => catCounts.set(e.category, (catCounts.get(e.category) || 0) + 1));
-
-    if (bar) {
-      bar.innerHTML = (state.data?.categories || [])
-        .map((c) => {
-          const count = c.id === "all" ? baseEntries.length : catCounts.get(c.id) || 0;
-          const icon = CAT_ICONS[c.id] || CAT_ICONS.all;
-          return `
-            <button type="button" class="cat-tab ${state.category === c.id ? "active" : ""}" data-cat="${escHtml(c.id)}">
-              ${icon}
-              <span>${escHtml(c.name)}</span>
-              <span class="cat-count">${count}</span>
-            </button>
-          `;
-        })
-        .join("");
-
-      bar.querySelectorAll("[data-cat]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.category = btn.dataset.cat || "all";
-          state.tag = "all";
-          resetPageLimit();
-          renderWorkspace();
-        });
-      });
-    }
-
-    const entriesForTags =
-      state.category === "all"
-        ? baseEntries
-        : baseEntries.filter((e) => e.category === state.category);
-    const tagFreq = new Map();
-    entriesForTags.forEach((e) => {
-      (e.tags || []).forEach((t) => {
-        tagFreq.set(t, (tagFreq.get(t) || 0) + 1);
-      });
-    });
-
-    const topTags = [...tagFreq.entries()]
-      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-      .slice(0, 18);
-
-    if (state.tag !== "all" && !tagFreq.has(state.tag)) {
-      topTags.unshift([state.tag, 0]);
-    }
-
-    const tagsWrap = $("tag-pills");
-    if (tagsWrap) {
-      tagsWrap.innerHTML = `
-        <button type="button" class="tag-pill ${state.tag === "all" ? "active" : ""}" data-tag="all">全部标签</button>
-        ${topTags
-          .map(
-            ([t, cnt]) =>
-              `<button type="button" class="tag-pill ${state.tag === t ? "active" : ""}" data-tag="${escHtml(t)}">#${escHtml(t)} (${cnt})</button>`
-          )
-          .join("")}
-      `;
-
-      tagsWrap.querySelectorAll("[data-tag]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const chosen = btn.dataset.tag || "all";
-          state.tag = state.tag === chosen && chosen !== "all" ? "all" : chosen;
-          resetPageLimit();
-          renderWorkspace();
-        });
-      });
-    }
-  }
-
-  /* ==================== WORKSPACE VIEWS RENDERER ==================== */
-  function syncViewAndScopeUI() {
-    document.querySelectorAll(".view-tab").forEach((tab) => {
-      const active = tab.dataset.view === state.view;
-      tab.classList.toggle("active", active);
-      tab.setAttribute("aria-selected", String(active));
-    });
-
-    const isVault = state.view === "vault";
-    const scopeSeg = $("scope-segmented");
-    if (scopeSeg) {
-      scopeSeg.style.opacity = isVault ? "0.45" : "1";
-    }
-
-    document.querySelectorAll(".scope-btn").forEach((btn) => {
-      btn.classList.toggle("active", !isVault && btn.dataset.scope === state.scope);
-    });
-
-    if ($("nav-vault-btn")) {
-      $("nav-vault-btn").classList.toggle("active", isVault);
-    }
-    updateSavedBadge();
-  }
-
-  function renderWorkspace() {
-    if (!state.data) return;
-    syncViewAndScopeUI();
-    renderGroupRibbon();
-    renderCategoryBar();
-
-    const feed = $("archive-feed");
-    const emptyEl = $("empty-state");
-    const loadWrap = $("load-more-wrap");
-    const loadBtn = $("load-more-btn");
-    const resultCount = $("result-count");
-    if (!feed) return;
-
-    if (state.view === "vault") {
-      const list = getFilteredResources(true);
-      if (resultCount) resultCount.textContent = `${list.length} 项资源`;
-
-      if (!list.length) {
-        feed.innerHTML = "";
-        if (emptyEl) emptyEl.classList.remove("hidden");
-        if (loadWrap) loadWrap.classList.add("hidden");
-        return;
-      }
-
-      if (emptyEl) emptyEl.classList.add("hidden");
-      const visible = list.slice(0, state.limit);
-      renderVaultView(feed, visible);
-
-      if (loadWrap && loadBtn) {
-        const remaining = list.length - visible.length;
-        loadWrap.classList.toggle("hidden", remaining <= 0);
-        if (remaining > 0) {
-          loadBtn.textContent = `加载更多资源（剩余 ${remaining} 项）`;
+    const svg = $("pulse-svg");
+    if (svg) {
+      svg.querySelectorAll(".pulse-bar").forEach((bar) => {
+        const bIdx = Number(bar.dataset.pulseIdx);
+        const isPeak = Boolean(series[bIdx]?.is_peak);
+        if (bIdx === idx) {
+          bar.setAttribute("fill", "var(--accent-seal)");
+          bar.setAttribute("fill-opacity", "0.86");
+        } else {
+          bar.setAttribute("fill", isPeak ? "var(--accent-seal)" : "var(--accent-pine)");
+          bar.setAttribute("fill-opacity", isPeak ? "0.42" : "0.22");
         }
-      }
-      return;
-    }
-
-    let entries = sortEntries(getEntriesByBase(true));
-    if (state.view === "chronicle" && state.sort === "priority") {
-      entries = [...entries].sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.priority || 0) - (a.priority || 0));
-    }
-
-    state.drawerOrder = entries.map((e) => e.id);
-    if (resultCount) resultCount.textContent = `${entries.length} 份档案`;
-
-    if (!entries.length) {
-      feed.innerHTML = "";
-      if (emptyEl) emptyEl.classList.remove("hidden");
-      if (loadWrap) loadWrap.classList.add("hidden");
-      return;
-    }
-
-    if (emptyEl) emptyEl.classList.add("hidden");
-
-    const visible = state.view === "chronicle" ? entries : entries.slice(0, state.limit);
-    if (state.view === "almanac") {
-      renderAlmanacView(feed, visible);
-    } else if (state.view === "chronicle") {
-      renderChronicleView(feed, visible);
-    } else {
-      renderGalleryView(feed, visible);
-    }
-
-    if (loadWrap && loadBtn) {
-      const remaining = state.view === "chronicle" ? 0 : entries.length - visible.length;
-      loadWrap.classList.toggle("hidden", remaining <= 0);
-      if (remaining > 0) {
-        loadBtn.textContent = `展开更多档案（剩余 ${remaining} 份）`;
-      }
-    }
-  }
-
-  function groupBadgeHtml(groupId) {
-    const grp = state.groupMap.get(groupId);
-    const accent = grp?.accent || "pine";
-    const label = grp?.short || groupId;
-    return `<span class="group-badge"><span class="group-dot dot-${escHtml(accent)}"></span>${escHtml(label)}</span>`;
-  }
-
-  function renderGalleryView(container, list) {
-    container.innerHTML = `<div class="cards-grid">${list
-      .map((e) => {
-        const isSaved = state.bookmarks.has(e.id);
-        const catName = state.catMap.get(e.category)?.name || e.category;
-        const sealClass = `seal-${escHtml(e.status_type || "info")}`;
-        const linksHtml = (e.links || [])
-          .slice(0, 2)
-          .map((lnk) => {
-            const href = safeUrl(lnk.url);
-            if (!href) return "";
-            return `<a class="ext-link" href="${escHtml(href)}" target="_blank" rel="noopener noreferrer">${escHtml(lnk.label || "原链接")} ↗</a>`;
-          })
-          .join("");
-        const copyHtml = e.copy_value
-          ? `<button type="button" class="inline-copy-btn" data-copy-entry="${escHtml(e.id)}">${escHtml(e.copy_label || "复制")}</button>`
-          : "";
-        const tagsHtml = (e.tags || [])
-          .slice(0, 4)
-          .map((t) => `<span class="mini-tag">#${escHtml(t)}</span>`)
-          .join("");
-
-        return `
-          <article class="dossier-card ${e.active ? "" : "is-archived"}" data-entry-id="${escHtml(e.id)}">
-            <div>
-              <div class="card-header">
-                <div class="card-id-wrap">
-                  <span class="code-chip">${escHtml(e.code)}</span>
-                  ${groupBadgeHtml(e.group)}
-                  <span>${escHtml(catName)}</span>
-                </div>
-                <div class="card-header-right">
-                  <span class="seal-stamp ${sealClass}">${escHtml(e.status || "长期有效")}</span>
-                  <button type="button" class="bookmark-btn ${isSaved ? "saved" : ""}" data-bookmark-id="${escHtml(e.id)}" title="${isSaved ? "取消收藏" : "收藏档案"}" aria-label="收藏档案">
-                    <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
-                      <path d="M5.5 3.2H14.5C15.1 3.2 15.5 3.6 15.5 4.2V16.8L10 13.5L4.5 16.8V4.2C4.5 3.6 4.9 3.2 5.5 3.2Z" stroke-linejoin="round"/>
-                    </svg>
-                  </button>
-                </div>
-              </div>
-
-              <h3 class="dossier-title" data-open-entry="${escHtml(e.id)}">${escHtml(e.title)}</h3>
-              <p class="dossier-summary">${escHtml(e.summary)}</p>
-            </div>
-
-            <div>
-              <div class="card-tags">${tagsHtml}</div>
-              <div class="card-actions" style="margin-top:12px;">
-                ${copyHtml}
-                ${linksHtml}
-                <button type="button" class="open-drawer-btn" data-open-entry="${escHtml(e.id)}">查阅档案 →</button>
-              </div>
-              <div class="card-foot" style="margin-top:10px;">
-                <span>${escHtml(e.date || "")}</span>
-                <span>${escHtml(e.source || "")}</span>
-              </div>
-            </div>
-          </article>
-        `;
-      })
-      .join("")}</div>`;
-
-    bindFeedCardEvents(container);
-  }
-
-  function renderAlmanacView(container, list) {
-    container.innerHTML = `
-      <div class="almanac-wrap">
-        <table class="almanac-table">
-          <thead>
-            <tr>
-              <th>编号</th>
-              <th>来源与分类</th>
-              <th>档案标题与精华摘要</th>
-              <th>状态</th>
-              <th>日期</th>
-              <th>操作</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${list
-              .map((e) => {
-                const isSaved = state.bookmarks.has(e.id);
-                const catName = state.catMap.get(e.category)?.name || e.category;
-                const sealClass = `seal-${escHtml(e.status_type || "info")}`;
-                return `
-                  <tr class="almanac-row" data-open-entry="${escHtml(e.id)}">
-                    <td class="mono"><span class="code-chip">${escHtml(e.code)}</span></td>
-                    <td>
-                      <div style="display:flex;flex-direction:column;gap:4px;">
-                        ${groupBadgeHtml(e.group)}
-                        <span style="font-size:11.5px;color:var(--text-muted);">${escHtml(catName)}</span>
-                      </div>
-                    </td>
-                    <td>
-                      <span class="almanac-title">${escHtml(e.title)}</span>
-                      <span class="almanac-sub">${escHtml(e.summary)}</span>
-                    </td>
-                    <td><span class="seal-stamp ${sealClass}">${escHtml(e.status || "参考")}</span></td>
-                    <td class="mono" style="white-space:nowrap;font-size:12px;">${escHtml(e.date || "")}</td>
-                    <td>
-                      <div style="display:flex;align-items:center;gap:6px;">
-                        <button type="button" class="bookmark-btn ${isSaved ? "saved" : ""}" data-bookmark-id="${escHtml(e.id)}" title="收藏">
-                          <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
-                            <path d="M5.5 3.2H14.5C15.1 3.2 15.5 3.6 15.5 4.2V16.8L10 13.5L4.5 16.8V4.2C4.5 3.6 4.9 3.2 5.5 3.2Z" stroke-linejoin="round"/>
-                          </svg>
-                        </button>
-                        <button type="button" class="inline-link-btn" data-open-entry="${escHtml(e.id)}">详情</button>
-                      </div>
-                    </td>
-                  </tr>
-                `;
-              })
-              .join("")}
-          </tbody>
-        </table>
-      </div>
-    `;
-
-    bindFeedCardEvents(container);
-  }
-
-  function renderVaultView(container, list) {
-    container.innerHTML = `<div class="vault-grid">${list
-      .map((r) => {
-        const vm = VAULT_META[r.type] || { label: r.type, seal: "seal-muted" };
-        const href = safeUrl(r.url);
-        const copyVal = href || r.title;
-        return `
-          <article class="vault-card">
-            <div>
-              <div class="vault-top">
-                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                  <span class="seal-stamp ${vm.seal}">${escHtml(vm.label)}</span>
-                  ${groupBadgeHtml(r.group)}
-                </div>
-                <span class="mono" style="font-size:11px;color:var(--text-faint);">${escHtml(r.date || "")}</span>
-              </div>
-              <h3 class="vault-title" style="margin-top:10px;">${escHtml(r.title)}</h3>
-              <div class="vault-host" style="margin-top:6px;">${escHtml(r.host || "群聊分享")} · ${escHtml(r.source || "")}</div>
-            </div>
-
-            <div class="vault-actions">
-              ${
-                href
-                  ? `<a class="ext-link" href="${escHtml(href)}" target="_blank" rel="noopener noreferrer">访问原链接 ↗</a>`
-                  : `<span class="mono" style="font-size:11px;color:var(--text-faint);">群文件归档</span>`
-              }
-              <button type="button" class="inline-copy-btn" data-copy-raw="${escHtml(copyVal)}">${href ? "复制链接" : "复制文件名"}</button>
-            </div>
-          </article>
-        `;
-      })
-      .join("")}</div>`;
-
-    container.querySelectorAll("[data-copy-raw]").forEach((btn) => {
-      btn.addEventListener("click", (ev) => {
-        ev.stopPropagation();
-        copyText(btn.dataset.copyRaw || "", "资源地址已复制到剪贴板");
       });
+    }
+
+    document.querySelectorAll("[data-ms-idx]").forEach((btn) => {
+      btn.classList.toggle("active", Number(btn.dataset.msIdx) === idx);
     });
-  }
-
-  function renderChronicleView(container, list) {
-    container.innerHTML = `<div class="timeline-list">${list
-      .map((e) => {
-        const catName = state.catMap.get(e.category)?.name || e.category;
-        const sealClass = `seal-${escHtml(e.status_type || "info")}`;
-        const bullets = (e.details || [])
-          .slice(0, 3)
-          .map((d) => `<li>${escHtml(d)}</li>`)
-          .join("");
-        return `
-          <article class="timeline-item" data-open-entry="${escHtml(e.id)}">
-            <span class="timeline-node" aria-hidden="true"></span>
-            <div class="timeline-head">
-              <div class="card-id-wrap">
-                <span class="mono" style="font-weight:700;color:var(--text);">${escHtml(e.date || "")}</span>
-                <span class="code-chip">${escHtml(e.code)}</span>
-                ${groupBadgeHtml(e.group)}
-                <span>${escHtml(catName)}</span>
-              </div>
-              <span class="seal-stamp ${sealClass}">${escHtml(e.status || "归档")}</span>
-            </div>
-            <h3>${escHtml(e.title)}</h3>
-            <p style="margin:0;color:var(--text-muted);font-size:13.5px;">${escHtml(e.summary)}</p>
-            ${bullets ? `<ul class="timeline-bullets">${bullets}</ul>` : ""}
-          </article>
-        `;
-      })
-      .join("")}</div>`;
-
-    bindFeedCardEvents(container);
   }
 
   function bindFeedCardEvents(container) {
@@ -1134,27 +1227,23 @@
       });
     });
 
-    container.querySelectorAll("[data-copy-entry]").forEach((btn) => {
-      btn.addEventListener("click", (ev) => {
-        ev.stopPropagation();
-        const entry = state.entryMap.get(btn.dataset.copyEntry);
-        if (entry?.copy_value) {
-          copyText(entry.copy_value, `已复制「${entry.copy_label || "内容"}」`);
-        }
-      });
-    });
-
     container.querySelectorAll("[data-open-entry]").forEach((el) => {
       el.addEventListener("click", (ev) => {
-        if (ev.target.closest("a") || ev.target.closest("button[data-bookmark-id]") || ev.target.closest("button[data-copy-entry]")) {
+        if (ev.target.closest("a") || ev.target.closest("button[data-bookmark-id]")) {
           return;
         }
         openDrawer(el.dataset.openEntry);
       });
+      el.addEventListener("keydown", (ev) => {
+        if ((ev.key === "Enter" || ev.key === " ") && ev.target === el) {
+          ev.preventDefault();
+          openDrawer(el.dataset.openEntry);
+        }
+      });
     });
   }
 
-  /* ==================== ANIMATED READING DRAWER ==================== */
+  /* ==================== READING DRAWER ==================== */
   function openDrawer(id) {
     const entry = state.entryMap.get(id);
     if (!entry) return;
@@ -1165,15 +1254,17 @@
 
     if ($("drawer-group")) {
       const accent = grp?.accent || "pine";
-      $("drawer-group").innerHTML = `<span class="group-dot dot-${escHtml(accent)}"></span><span>${escHtml(grp?.name || entry.group)}</span>`;
+      $("drawer-group").innerHTML = `<span class="group-dot dot-${escHtml(accent)}"></span><span>${escHtml(grp?.short || grp?.name || entry.group)}</span>`;
     }
-    if ($("drawer-code")) $("drawer-code").textContent = entry.code || "";
     if ($("drawer-cat")) $("drawer-cat").textContent = catName;
 
     const statusEl = $("drawer-status");
     if (statusEl) {
-      statusEl.textContent = entry.status || "已收录";
-      statusEl.className = `seal-stamp seal-${entry.status_type || "info"}`;
+      const t = ["danger", "warning", "success", "info", "muted"].includes(entry.status_type)
+        ? entry.status_type
+        : "info";
+      statusEl.className = `status-inline status-${t}`;
+      statusEl.innerHTML = `${t === "danger" ? ICONS.alert : '<span class="status-dot"></span>'}<span>${escHtml(entry.status || "有效")}</span>`;
     }
 
     syncDrawerBookmark(id);
@@ -1202,13 +1293,13 @@
     const copyBox = $("drawer-copy-box");
     const copyValEl = $("drawer-copy-value");
     const copyBtn = $("drawer-copy-btn");
-    const copyHeadLabel = copyBox?.querySelector(".copy-box-head span");
+    const copyHeadLabel = $("drawer-copy-label");
     if (copyBox && copyValEl) {
       if (entry.copy_value) {
-        if (copyHeadLabel) copyHeadLabel.textContent = entry.copy_label || "快捷复制内容";
+        if (copyHeadLabel) copyHeadLabel.textContent = entry.copy_label || "快捷复制";
         copyValEl.textContent = entry.copy_value;
         if (copyBtn) {
-          copyBtn.onclick = () => copyText(entry.copy_value, "快捷内容已复制");
+          copyBtn.onclick = () => copyText(entry.copy_value, copyBtn);
         }
         copyBox.classList.remove("hidden");
       } else {
@@ -1224,7 +1315,7 @@
         linksEl.innerHTML = validLinks
           .map(
             (l) =>
-              `<a class="ext-link" href="${escHtml(safeUrl(l.url))}" target="_blank" rel="noopener noreferrer">${escHtml(l.label || "打开链接")} ↗</a>`
+              `<a class="inline-ext-link" href="${escHtml(safeUrl(l.url))}" target="_blank" rel="noopener noreferrer">${escHtml(l.label || "打开链接")}${ICONS.arrowUpRight}</a>`
           )
           .join("");
         linksSec.classList.remove("hidden");
@@ -1243,18 +1334,18 @@
         .join("");
       tagsEl.querySelectorAll("[data-drawer-tag]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          state.tag = btn.dataset.drawerTag || "all";
-          if (state.view === "vault") state.view = "gallery";
+          const chosen = btn.dataset.drawerTag;
+          state.tags.clear();
+          if (chosen) state.tags.add(chosen);
+          state.view = "archive";
           resetPageLimit();
           closeDrawer();
           renderWorkspace();
-          $("workspace-top")?.scrollIntoView({ behavior: "smooth", block: "start" });
         });
       });
     }
 
     if ($("drawer-date")) $("drawer-date").textContent = entry.date || "";
-    if ($("drawer-source-id")) $("drawer-source-id").textContent = entry.source || "";
 
     const idx = state.drawerOrder.indexOf(id);
     if ($("drawer-prev-btn")) $("drawer-prev-btn").disabled = idx <= 0;
@@ -1272,9 +1363,10 @@
   function syncDrawerBookmark(id) {
     const isSaved = state.bookmarks.has(id);
     const btn = $("drawer-bookmark-btn");
-    const lbl = $("drawer-bookmark-label");
-    if (btn) btn.classList.toggle("active", isSaved);
-    if (lbl) lbl.textContent = isSaved ? "已收藏 ✓" : "收藏档案";
+    if (btn) {
+      btn.classList.toggle("active", isSaved);
+      btn.title = isSaved ? "取消收藏" : "收藏";
+    }
   }
 
   function closeDrawer() {
@@ -1294,38 +1386,46 @@
     }
   }
 
-  function copyWeChatForward(id) {
+  function copyWeChatForward(id, triggerEl) {
     const e = state.entryMap.get(id);
     if (!e) return;
     const grp = state.groupMap.get(e.group)?.short || e.group;
-    const siteName = state.data?.meta?.title || "群智图鉴";
     const lines = [
-      `【${grp} · ${e.code}】${e.title}`,
-      `状态：${e.status || "参考"}（${e.date || ""}）`,
-      `摘要：${e.summary}`,
+      `【${grp}】${e.title}`,
+      `${e.status || "参考"} · ${e.date || ""}`,
+      e.summary,
     ];
     if (e.details && e.details.length) {
       lines.push("要点：");
       e.details.forEach((d) => lines.push(`- ${d}`));
     }
-    if (e.caveat) lines.push(`避坑提示：${e.caveat}`);
-    if (e.copy_value) lines.push(`${e.copy_label || "快捷口令"}：${e.copy_value}`);
+    if (e.caveat) lines.push(`避坑：${e.caveat}`);
+    if (e.copy_value) lines.push(`${e.copy_label || "内容"}：${e.copy_value}`);
     const urls = (e.links || []).map((l) => (safeUrl(l.url) ? `${l.label}: ${safeUrl(l.url)}` : "")).filter(Boolean);
-    if (urls.length) lines.push(`相关链接：${urls.join(" | ")}`);
-    lines.push(`溯源：${e.source}（整理自《${siteName}》）`);
-    copyText(lines.join("\n"), "已生成「微信群转发纯文本版」并复制到剪贴板");
+    if (urls.length) lines.push(`链接：${urls.join(" | ")}`);
+    copyText(lines.join("\n"), triggerEl, `${ICONS.check}<span>已复制</span>`);
   }
 
-  /* ==================== CMD+K COMMAND PALETTE ==================== */
+  /* ==================== FULLSCREEN SEARCH OVERLAY ==================== */
+  function syncPaletteClearBtn(value) {
+    const clearBtn = $("cmd-clear-btn");
+    if (clearBtn) clearBtn.classList.toggle("hidden", !(value || "").length);
+  }
+
   function openPalette() {
     const pal = $("cmd-palette");
     const input = $("cmd-input");
     if (!pal || !input) return;
+    setFilterPopoverOpen(false);
+    setMoreMenuOpen(false);
+    setMobileCatMenuOpen(false);
+    setSortMenuOpen(false);
     state.cmdOpen = true;
     pal.classList.remove("hidden");
     input.value = "";
+    syncPaletteClearBtn("");
     renderPaletteResults("");
-    setTimeout(() => input.focus(), 20);
+    requestAnimationFrame(() => input.focus());
   }
 
   function closePalette() {
@@ -1352,88 +1452,124 @@
     const container = $("cmd-results");
     if (!container || !state.data) return;
     const q = rawQuery.trim();
+    const box = container.closest(".palette-box");
+    const foot = box?.querySelector(".palette-foot");
 
-    let matchedEntries;
     if (!q) {
-      matchedEntries = [...state.data.entries]
-        .sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (b.priority || 0) - (a.priority || 0))
-        .slice(0, 8);
-    } else {
-      matchedEntries = state.data.entries
-        .map((e) => ({
+      state.cmdItems = [];
+      state.cmdCols = [];
+      state.cmdActiveIdx = -1;
+      container.innerHTML = "";
+      container.classList.add("hidden");
+      if (foot) foot.classList.add("hidden");
+      if (box) {
+        box.dataset.cols = "1";
+        box.dataset.empty = "true";
+      }
+      return;
+    }
+
+    container.classList.remove("hidden");
+    if (foot) foot.classList.remove("hidden");
+    if (box) box.dataset.empty = "false";
+
+    const matchedEntries = state.data.entries
+      .map((e) => {
+        const grp = state.groupMap.get(e.group);
+        return {
           e,
           s:
-            scoreMatch(`${e.code} ${e.title}`, q) * 3 +
-            scoreMatch(`${e.summary} ${(e.tags || []).join(" ")}`, q),
-        }))
-        .filter((x) => x.s > 0)
-        .sort((a, b) => b.s - a.s)
-        .slice(0, 8)
-        .map((x) => x.e);
-    }
+            scoreMatch(e.title || "", q) * 4 +
+            scoreMatch(`${e.summary || ""} ${(e.tags || []).join(" ")}`, q) * 2 +
+            scoreMatch(`${e.caveat || ""} ${e.date || ""} ${(e.details || []).join(" ")} ${grp?.name || ""} ${grp?.short || ""}`, q),
+        };
+      })
+      .filter((x) => x.s > 0)
+      .sort((a, b) => b.s - a.s)
+      .slice(0, 12)
+      .map((x) => x.e);
 
-    let matchedResources;
-    if (!q) {
-      matchedResources = state.data.resources
-        .filter((r) => r.type === "paper" || r.type === "github")
-        .slice(0, 6);
-    } else {
-      matchedResources = state.data.resources
-        .map((r) => ({
+    const matchedResources = state.data.resources
+      .map((r) => {
+        const grpShort = state.groupMap.get(r.group)?.short || "";
+        return {
           r,
-          s: scoreMatch(`${r.title} ${r.host} ${r.type}`, q),
-        }))
-        .filter((x) => x.s > 0)
-        .sort((a, b) => b.s - a.s)
-        .slice(0, 8)
-        .map((x) => x.r);
-    }
+          s: scoreMatch(`${r.title || ""} ${r.host || ""} ${r.type || ""} ${r.url || ""} ${r.date || ""} ${grpShort}`, q),
+        };
+      })
+      .filter((x) => x.s > 0)
+      .sort((a, b) => b.s - a.s)
+      .slice(0, 10)
+      .map((x) => x.r);
+
+    const matchedMatrix = (state.data.tool_matrix || [])
+      .map((row) => ({
+        row,
+        s: scoreMatch(`${row.scenario || ""} ${row.recommend || ""} ${row.alternative || ""} ${row.caveat || ""}`, q),
+      }))
+      .filter((x) => x.s > 0)
+      .sort((a, b) => b.s - a.s)
+      .slice(0, 6)
+      .map((x) => x.row);
 
     const flatItems = [];
-    let html = "";
+    const cmdCols = [];
+    const cols = [];
 
-    if (matchedEntries.length) {
-      html += `<div class="pal-group-label">精选档案 DOSSIERS (${matchedEntries.length})</div>`;
-      matchedEntries.forEach((e) => {
+    function pushPaletteColumn(title, rows, kind, buildInner) {
+      if (!rows.length) return;
+      const colIdx = cmdCols.length;
+      const start = flatItems.length;
+      let inner = `<div class="pal-group-label">${escHtml(title)} (${rows.length})</div>`;
+      rows.forEach((row, rIdx) => {
         const idx = flatItems.length;
-        flatItems.push({ kind: "entry", item: e });
-        const grpShort = state.groupMap.get(e.group)?.short || e.group;
-        html += `
-          <button type="button" class="pal-item ${idx === 0 ? "active" : ""}" data-pal-idx="${idx}">
-            <div class="pal-item-main">
-              <div class="pal-item-title"><span class="code-chip" style="margin-right:6px;">${escHtml(e.code)}</span>${escHtml(e.title)}</div>
-              <div class="pal-item-sub">${escHtml(grpShort)} · ${escHtml(e.status || "")} · ${escHtml(e.summary)}</div>
-            </div>
-            <span class="mono" style="font-size:11px;color:var(--text-faint);white-space:nowrap;">打开档案 ↵</span>
-          </button>
-        `;
+        flatItems.push({ kind, item: row, col: colIdx, row: rIdx });
+        inner += `<button type="button" class="pal-item" data-pal-idx="${idx}">${buildInner(row)}</button>`;
       });
+      cmdCols.push({ start, count: rows.length });
+      cols.push(`<div class="pal-col">${inner}</div>`);
     }
 
-    if (matchedResources.length) {
-      html += `<div class="pal-group-label">论文 / GitHub / 工具资源库 VAULT (${matchedResources.length})</div>`;
-      matchedResources.forEach((r) => {
-        const idx = flatItems.length;
-        flatItems.push({ kind: "resource", item: r });
-        const vm = VAULT_META[r.type] || { label: r.type, seal: "seal-muted" };
-        html += `
-          <button type="button" class="pal-item ${idx === 0 ? "active" : ""}" data-pal-idx="${idx}">
-            <div class="pal-item-main">
-              <div class="pal-item-title"><span class="seal-stamp ${vm.seal}" style="margin-right:6px;">${escHtml(vm.label)}</span>${escHtml(r.title)}</div>
-              <div class="pal-item-sub">${escHtml(r.host || "群文件")} · ${escHtml(state.groupMap.get(r.group)?.short || r.group)} · ${escHtml(r.date || "")}</div>
-            </div>
-            <span class="mono" style="font-size:11px;color:var(--text-faint);white-space:nowrap;">${safeUrl(r.url) ? "跳转 ↗" : "复制文件名"}</span>
-          </button>
-        `;
-      });
-    }
+    pushPaletteColumn("档案", matchedEntries, "entry", (e) => {
+      const grpShort = state.groupMap.get(e.group)?.short || e.group;
+      return `
+        <div class="pal-item-main">
+          <div class="pal-item-title">${escHtml(e.title)}</div>
+          <div class="pal-item-sub">${escHtml(grpShort)} · ${escHtml(e.summary)}</div>
+        </div>
+        <span style="color:var(--text-faint);display:inline-flex;flex-shrink:0;">${ICONS.arrowRight}</span>
+      `;
+    });
 
-    if (!flatItems.length) {
-      html = `<div style="padding:28px;text-align:center;color:var(--text-muted);font-size:13px;">未在 ${state.data.entries.length} 份档案与 ${state.data.resources.length} 项资源中找到「${escHtml(q)}」</div>`;
-    }
+    pushPaletteColumn("资源", matchedResources, "resource", (r) => {
+      const vm = VAULT_META[r.type] || { label: r.type, status: "muted" };
+      const icon = VAULT_ICONS[r.type] || VAULT_ICONS.file;
+      return `
+        <div class="pal-item-main">
+          <div class="pal-item-title" style="display:flex;align-items:center;gap:6px;"><span class="status-${vm.status}" style="display:inline-flex;flex-shrink:0;">${icon}</span><span style="overflow:hidden;text-overflow:ellipsis;">${escHtml(r.title)}</span></div>
+          <div class="pal-item-sub">${escHtml(r.host || "群文件")} · ${escHtml(r.date || "")}</div>
+        </div>
+        <span style="color:var(--text-faint);display:inline-flex;flex-shrink:0;">${safeUrl(r.url) ? ICONS.arrowUpRight : ICONS.copy}</span>
+      `;
+    });
+
+    pushPaletteColumn("选型矩阵", matchedMatrix, "matrix", (row) => `
+      <div class="pal-item-main">
+        <div class="pal-item-title">${escHtml(row.scenario)} · ${escHtml(row.recommend)}</div>
+        <div class="pal-item-sub">${escHtml(row.alternative || "")}${row.caveat ? ` · ${escHtml(row.caveat)}` : ""}</div>
+      </div>
+      <span style="color:var(--text-faint);display:inline-flex;flex-shrink:0;">${ICONS.arrowRight}</span>
+    `);
+
+    if (box) box.dataset.cols = String(cols.length || 1);
+
+    const html = flatItems.length
+      ? cols.join("")
+      : `<div class="pal-empty">没有匹配「${escHtml(q)}」的结果</div>`;
 
     state.cmdItems = flatItems;
-    state.cmdActiveIdx = 0;
+    state.cmdCols = cmdCols;
+    state.cmdActiveIdx = -1;
     container.innerHTML = html;
 
     container.querySelectorAll("[data-pal-idx]").forEach((btn) => {
@@ -1455,6 +1591,53 @@
     });
   }
 
+  function isPaletteMultiCol() {
+    return state.cmdCols.length > 1 && window.innerWidth > 720;
+  }
+
+  function stepPaletteRow(delta) {
+    if (!state.cmdItems.length) return;
+    if (!isPaletteMultiCol()) {
+      const fallback = delta > 0 ? 0 : state.cmdItems.length - 1;
+      highlightPaletteIdx(state.cmdActiveIdx < 0 ? fallback : state.cmdActiveIdx + delta);
+      return;
+    }
+    if (state.cmdActiveIdx < 0) {
+      const firstCol = state.cmdCols[0];
+      highlightPaletteIdx(delta > 0 ? firstCol.start : firstCol.start + firstCol.count - 1);
+      return;
+    }
+    const cur = state.cmdItems[state.cmdActiveIdx];
+    const colMeta = state.cmdCols[cur.col];
+    if (!colMeta) return;
+    const nextRow = ((cur.row + delta) % colMeta.count + colMeta.count) % colMeta.count;
+    highlightPaletteIdx(colMeta.start + nextRow);
+  }
+
+  function stepPaletteCol(delta, ev) {
+    if (!state.cmdItems.length || !isPaletteMultiCol()) return;
+    const input = $("cmd-input");
+    if (state.cmdActiveIdx < 0) {
+      if (input && document.activeElement === input) {
+        const atStart = input.selectionStart === 0 && input.selectionEnd === 0;
+        const atEnd = input.selectionStart === input.value.length && input.selectionEnd === input.value.length;
+        if (delta > 0 && !atEnd) return;
+        if (delta < 0 && !atStart) return;
+      }
+      ev.preventDefault();
+      const targetColIdx = delta > 0 ? 1 : state.cmdCols.length - 1;
+      highlightPaletteIdx(state.cmdCols[targetColIdx].start);
+      return;
+    }
+    ev.preventDefault();
+    const cur = state.cmdItems[state.cmdActiveIdx];
+    const totalCols = state.cmdCols.length;
+    const nextCol = ((cur.col + delta) % totalCols + totalCols) % totalCols;
+    const target = state.cmdCols[nextCol];
+    const nextRow = Math.min(cur.row, target.count - 1);
+    highlightPaletteIdx(target.start + nextRow);
+  }
+
   function executePaletteItem(idx) {
     const target = state.cmdItems[idx];
     if (!target) return;
@@ -1464,98 +1647,139 @@
         state.drawerOrder = [target.item.id, ...state.drawerOrder];
       }
       openDrawer(target.item.id);
+    } else if (target.kind === "matrix") {
+      clearTimeout(state.highlightTimer);
+      state.highlightMatrixScenario = target.item.scenario || null;
+      state.view = "matrix";
+      setMoreMenuOpen(false);
+      resetPageLimit();
+      renderWorkspace();
+      if (state.highlightMatrixScenario) {
+        state.highlightTimer = setTimeout(() => {
+          state.highlightMatrixScenario = null;
+          document.querySelectorAll('tr[data-highlight="true"]').forEach((el) => {
+            el.removeAttribute("data-highlight");
+          });
+        }, 3200);
+      }
     } else {
       const href = safeUrl(target.item.url);
       if (href) {
         window.open(href, "_blank", "noopener,noreferrer");
       } else {
-        copyText(target.item.title || "", "已复制文件名");
+        copyText(target.item.title || "");
       }
     }
   }
 
-  /* ==================== GLOBAL CONTROLS & SHORTCUTS ==================== */
+  /* ==================== GLOBAL EVENTS & BOOT ==================== */
   function bindEvents() {
-    const searchInput = $("search-input");
-    const clearSearch = $("clear-search");
-
-    const syncSearchUI = () => {
-      if (clearSearch) {
-        clearSearch.classList.toggle("hidden", !state.query);
-      }
-    };
-
-    if (searchInput) {
-      searchInput.addEventListener("input", () => {
-        state.query = searchInput.value;
-        resetPageLimit();
-        syncSearchUI();
-        renderWorkspace();
-      });
-    }
-
-    if (clearSearch) {
-      clearSearch.addEventListener("click", () => {
-        state.query = "";
-        if (searchInput) searchInput.value = "";
-        resetPageLimit();
-        syncSearchUI();
-        renderWorkspace();
-      });
-    }
-
-    const toggleMatrix = () => {
-      const body = $("matrix-body");
-      if (!body) return;
-      const willOpen = body.classList.contains("hidden");
-      setMatrixExpanded(willOpen);
-    };
-
-    $("matrix-toggle-btn")?.addEventListener("click", toggleMatrix);
-    $("nav-matrix-btn")?.addEventListener("click", () => {
-      setMatrixExpanded(true);
-      $("matrix-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-
-    $("nav-vault-btn")?.addEventListener("click", () => {
-      state.view = "vault";
-      resetPageLimit();
-      renderWorkspace();
-      $("workspace-top")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-
     $("nav-saved-btn")?.addEventListener("click", () => {
-      if (state.view === "vault") state.view = "gallery";
+      state.view = "archive";
       state.scope = state.scope === "saved" ? "active" : "saved";
       resetPageLimit();
       renderWorkspace();
-      $("workspace-top")?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
-    document.querySelectorAll(".view-tab[data-view]").forEach((tab) => {
+    document.querySelectorAll("[data-view]").forEach((tab) => {
       tab.addEventListener("click", () => {
-        state.view = tab.dataset.view || "gallery";
+        clearTimeout(state.highlightTimer);
+        state.highlightMatrixScenario = null;
+        state.view = tab.dataset.view || "archive";
+        setMoreMenuOpen(false);
         resetPageLimit();
         renderWorkspace();
       });
+    });
+
+    document.querySelectorAll("[data-layout]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.view = "archive";
+        state.layout = btn.dataset.layout || "gallery";
+        resetPageLimit();
+        renderWorkspace();
+      });
+    });
+
+    $("more-views-btn")?.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      const menu = $("more-views-menu");
+      setMoreMenuOpen(Boolean(menu && menu.classList.contains("hidden")));
     });
 
     document.querySelectorAll(".scope-btn[data-scope]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        if (state.view === "vault") state.view = "gallery";
+        state.view = "archive";
         state.scope = btn.dataset.scope || "active";
         resetPageLimit();
         renderWorkspace();
       });
     });
 
-    $("sort-select")?.addEventListener("change", (ev) => {
-      state.sort = ev.target.value || "priority";
+    $("mobile-cat-btn")?.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      const menu = $("mobile-cat-menu");
+      setMobileCatMenuOpen(Boolean(menu && menu.classList.contains("hidden")));
+    });
+
+    $("mobile-cat-menu")?.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+    });
+
+    $("filter-toggle-btn")?.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      const pop = $("filter-popover");
+      setFilterPopoverOpen(Boolean(pop && pop.classList.contains("hidden")));
+    });
+
+    $("filter-popover")?.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+    });
+
+    $("popover-reset-btn")?.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      state.group = "all";
+      state.scope = "active";
+      state.tags.clear();
+      resetPageLimit();
       renderWorkspace();
     });
 
+    document.addEventListener("click", (ev) => {
+      const pop = $("filter-popover");
+      if (pop && !pop.classList.contains("hidden") && !ev.target.closest("#filter-popover-wrap")) {
+        setFilterPopoverOpen(false);
+      }
+      const moreMenu = $("more-views-menu");
+      if (moreMenu && !moreMenu.classList.contains("hidden") && !ev.target.closest("#more-menu-wrap")) {
+        setMoreMenuOpen(false);
+      }
+      const mobileCatMenu = $("mobile-cat-menu");
+      if (mobileCatMenu && !mobileCatMenu.classList.contains("hidden") && !ev.target.closest("#mobile-cat-wrap")) {
+        setMobileCatMenuOpen(false);
+      }
+      const sortMenu = $("sort-menu");
+      if (sortMenu && !sortMenu.classList.contains("hidden") && !ev.target.closest("#sort-menu-wrap")) {
+        setSortMenuOpen(false);
+      }
+    });
+
+    $("sort-btn")?.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      const menu = $("sort-menu");
+      setSortMenuOpen(Boolean(menu && menu.classList.contains("hidden")));
+    });
+
+    document.querySelectorAll("[data-sort]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.sort = btn.dataset.sort || "priority";
+        setSortMenuOpen(false);
+        renderWorkspace();
+      });
+    });
+
     $("load-more-btn")?.addEventListener("click", () => {
-      const step = state.view === "vault" ? VAULT_PAGE_SIZE : state.view === "almanac" ? ALMANAC_PAGE_SIZE : GALLERY_PAGE_SIZE;
+      const step = state.view === "vault" ? VAULT_PAGE_SIZE : state.layout === "almanac" ? ALMANAC_PAGE_SIZE : GALLERY_PAGE_SIZE;
       state.limit += step;
       renderWorkspace();
     });
@@ -1564,11 +1788,8 @@
       state.group = "all";
       state.category = "all";
       state.vaultType = "all";
-      state.tag = "all";
+      state.tags.clear();
       state.scope = "all";
-      state.query = "";
-      if (searchInput) searchInput.value = "";
-      syncSearchUI();
       resetPageLimit();
       renderWorkspace();
     });
@@ -1582,25 +1803,27 @@
     });
     $("drawer-prev-btn")?.addEventListener("click", () => stepDrawer(-1));
     $("drawer-next-btn")?.addEventListener("click", () => stepDrawer(1));
-    $("drawer-wechat-copy")?.addEventListener("click", () => {
-      if (state.activeDrawerId) copyWeChatForward(state.activeDrawerId);
-    });
-
-    const openModal = () => $("contribute-modal")?.classList.remove("hidden");
-    const closeModal = () => $("contribute-modal")?.classList.add("hidden");
-    $("contribute-btn")?.addEventListener("click", openModal);
-    $("close-modal")?.addEventListener("click", closeModal);
-    $("modal-ok")?.addEventListener("click", closeModal);
-    $("contribute-modal")?.addEventListener("click", (ev) => {
-      if (ev.target === $("contribute-modal")) closeModal();
+    $("drawer-wechat-copy")?.addEventListener("click", (ev) => {
+      if (state.activeDrawerId) copyWeChatForward(state.activeDrawerId, ev.currentTarget);
     });
 
     $("cmd-trigger-btn")?.addEventListener("click", openPalette);
+    $("cmd-close-btn")?.addEventListener("click", closePalette);
+    $("cmd-clear-btn")?.addEventListener("click", () => {
+      const input = $("cmd-input");
+      if (!input) return;
+      input.value = "";
+      syncPaletteClearBtn("");
+      renderPaletteResults("");
+      input.focus();
+    });
     $("cmd-palette")?.addEventListener("click", (ev) => {
       if (ev.target === $("cmd-palette")) closePalette();
     });
     $("cmd-input")?.addEventListener("input", (ev) => {
-      renderPaletteResults(ev.target.value || "");
+      const val = ev.target.value || "";
+      syncPaletteClearBtn(val);
+      renderPaletteResults(val);
     });
 
     document.addEventListener("keydown", (ev) => {
@@ -1618,20 +1841,36 @@
           closePalette();
         } else if (ev.key === "ArrowDown") {
           ev.preventDefault();
-          highlightPaletteIdx(state.cmdActiveIdx + 1);
+          stepPaletteRow(1);
         } else if (ev.key === "ArrowUp") {
           ev.preventDefault();
-          highlightPaletteIdx(state.cmdActiveIdx - 1);
+          stepPaletteRow(-1);
+        } else if (ev.key === "ArrowRight") {
+          stepPaletteCol(1, ev);
+        } else if (ev.key === "ArrowLeft") {
+          stepPaletteCol(-1, ev);
         } else if (ev.key === "Enter") {
           ev.preventDefault();
-          executePaletteItem(state.cmdActiveIdx);
+          executePaletteItem(state.cmdActiveIdx >= 0 ? state.cmdActiveIdx : 0);
         }
         return;
       }
 
+      if (ev.key === "/" && !ev.metaKey && !ev.ctrlKey && !ev.altKey) {
+        const tag = document.activeElement?.tagName;
+        if (tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT" && !document.activeElement?.isContentEditable) {
+          ev.preventDefault();
+          openPalette();
+          return;
+        }
+      }
+
       if (ev.key === "Escape") {
+        setFilterPopoverOpen(false);
+        setMoreMenuOpen(false);
+        setMobileCatMenuOpen(false);
+        setSortMenuOpen(false);
         if (state.activeDrawerId) closeDrawer();
-        closeModal();
         return;
       }
 
@@ -1655,20 +1894,15 @@
       state.catMap = new Map((data.categories || []).map((c) => [c.id, c]));
       state.entryMap = new Map((data.entries || []).map((e) => [e.id, e]));
 
-      hydrateHeroAndMeta();
-      renderQuickChips();
-      renderSpotlight();
-      renderPulseChart();
-      renderMatrix();
+      hydrateMeta();
       renderWorkspace();
     } catch (err) {
       const feed = $("archive-feed");
       if (feed) {
         feed.innerHTML = `
           <div class="empty-state">
-            <p class="mono empty-code">LOAD ERROR</p>
-            <h3>无法读取知识库数据 data/kb-data.json</h3>
-            <p>请通过本地 HTTP 服务打开页面（例如 <code>python -m http.server 8800</code>），不要直接双击本地 HTML 文件。错误信息：${escHtml(err?.message || err)}</p>
+            <p>无法加载 data/kb-data.json（${escHtml(err?.message || err)}）</p>
+            <p style="font-size:12.5px;">请通过 HTTP 服务打开，如 <code>python -m http.server 8800 -d site</code></p>
           </div>
         `;
       }

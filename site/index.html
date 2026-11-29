@@ -3,346 +3,314 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Group Almanac · 群智图鉴 | AI 社区知识蒸馏与活跃脉搏观测台</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@600;700;900&display=swap"
-    rel="stylesheet"
-  />
+  <title>群智图鉴</title>
+  <link rel="stylesheet" href="fonts/fonts.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="grain-overlay" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <a class="brand" href="#top" id="brand-home">
+          <svg class="brand-emblem" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="35" height="35" rx="9" stroke="currentColor" stroke-width="1.5" />
+            <rect x="4.5" y="4.5" width="29" height="29" rx="6" stroke="currentColor" stroke-opacity="0.25" stroke-width="0.9" />
+            <path d="M8 25L14 14.5L19 21L23.5 13L30 25" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="14" cy="14.5" r="2.1" fill="var(--accent-seal)" />
+            <circle cx="23.5" cy="13" r="2.1" fill="var(--accent-amber)" />
+            <circle cx="19" cy="21" r="1.6" fill="var(--accent-emerald)" />
+          </svg>
+          <span class="brand-title" id="site-title">群智图鉴</span>
+        </a>
 
-  <!-- Top Editorial Hairline Strip -->
-  <div class="edition-strip">
-    <div class="container edition-inner">
-      <span id="edition-vol">DEMO · OPEN-SOURCE TEMPLATE · 2026</span>
-      <span class="strip-sep" aria-hidden="true">/</span>
-      <span id="edition-sub">COMMUNITY KNOWLEDGE OBSERVATORY</span>
-      <span class="strip-sep hide-sm" aria-hidden="true">/</span>
-      <span class="hide-sm" id="edition-records">24,680 RECORDS INDEXED</span>
-      <span class="strip-spacer"></span>
-      <span id="edition-updated">SYNTHETIC DEMO</span>
-    </div>
-  </div>
+        <nav class="topbar-nav" id="view-switcher" role="tablist" aria-label="主视图">
+          <button type="button" class="view-tab active" data-view="archive" role="tab" aria-selected="true" title="知识档案">
+            <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="3" y="3" width="6" height="6" rx="1.2" /><rect x="11" y="3" width="6" height="6" rx="1.2" />
+              <rect x="3" y="11" width="6" height="6" rx="1.2" /><rect x="11" y="11" width="6" height="6" rx="1.2" />
+            </svg>
+            <span>档案</span>
+          </button>
+          <button type="button" class="view-tab" data-view="vault" role="tab" aria-selected="false" title="资源库">
+            <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M4.5 4.2C4.5 3.5 5.1 3 5.8 3H15.5V16.8H5.8C5.1 16.8 4.5 16.2 4.5 15.5V4.2Z" />
+              <path d="M4.5 14.2H15.5" />
+            </svg>
+            <span>资源库</span>
+          </button>
+          <button type="button" class="view-tab secondary-inline-tab" data-view="pulse" role="tab" aria-selected="false" title="活跃趋势">
+            <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M2.8 12.2H6L8.4 6.2L11.6 14.5L14 9.5H17.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>活跃趋势</span>
+          </button>
+          <button type="button" class="view-tab secondary-inline-tab" data-view="matrix" role="tab" aria-selected="false" title="选型矩阵">
+            <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="3" y="4" width="14" height="12" rx="1.6" />
+              <path d="M3 8.5H17M8.5 8.5V16" />
+            </svg>
+            <span>选型矩阵</span>
+          </button>
 
-  <!-- Sticky Glassmorphic Masthead -->
-  <header class="masthead">
-    <div class="container masthead-inner">
-      <a class="brand" href="#top" id="brand-home">
-        <svg class="brand-emblem" viewBox="0 0 38 38" fill="none" aria-hidden="true">
-          <rect x="1.5" y="1.5" width="35" height="35" rx="9" stroke="currentColor" stroke-width="1.4" />
-          <rect x="4.5" y="4.5" width="29" height="29" rx="6" stroke="currentColor" stroke-opacity="0.25" stroke-width="0.9" />
-          <path d="M8 25L14 14.5L19 21L23.5 13L30 25" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
-          <circle cx="14" cy="14.5" r="2" fill="var(--accent-seal)" />
-          <circle cx="23.5" cy="13" r="2" fill="var(--accent-brass)" />
-          <circle cx="19" cy="21" r="1.5" fill="var(--accent-pine)" />
-        </svg>
-        <div class="brand-copy">
-          <span class="brand-title" id="site-title">群智图鉴 · Group Almanac</span>
-          <span class="brand-sub" id="site-subtitle">AI 社群知识蒸馏与 50 日活跃脉搏观测台（开源演示版）</span>
+          <div class="more-menu-wrap" id="more-menu-wrap">
+            <button
+              type="button"
+              class="view-tab more-trigger"
+              id="more-views-btn"
+              aria-expanded="false"
+              aria-controls="more-views-menu"
+              title="更多视图"
+            >
+              <span id="more-views-label">更多</span>
+              <svg class="icon-xs" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+                <path d="M4.2 6.2L8 10L11.8 6.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+
+            <div class="more-menu hidden" id="more-views-menu" role="menu" aria-label="二级视图">
+              <button type="button" class="more-menu-item" data-view="pulse" role="menuitem">
+                <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M2.8 12.2H6L8.4 6.2L11.6 14.5L14 9.5H17.2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>活跃趋势</span>
+              </button>
+              <button type="button" class="more-menu-item" data-view="matrix" role="menuitem">
+                <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <rect x="3" y="4" width="14" height="12" rx="1.6" />
+                  <path d="M3 8.5H17M8.5 8.5V16" />
+                </svg>
+                <span>选型矩阵</span>
+              </button>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <div class="topbar-actions">
+          <button id="cmd-trigger-btn" class="ghost-btn cmd-trigger-btn" type="button" title="搜索 (Ctrl+K / ⌘K)" aria-label="搜索">
+            <svg class="icon-md" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+              <circle cx="8.8" cy="8.8" r="5.6" />
+              <path d="M13.2 13.2L16.8 16.8" stroke-linecap="round" />
+            </svg>
+            <kbd class="mono cmd-kbd">⌘K</kbd>
+          </button>
+
+          <button id="nav-saved-btn" class="ghost-btn" type="button" title="我的收藏" aria-label="查看收藏">
+            <svg class="icon-md" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65">
+              <path d="M5.5 3.2H14.5C15.1 3.2 15.5 3.6 15.5 4.2V16.8L10 13.5L4.5 16.8V4.2C4.5 3.6 4.9 3.2 5.5 3.2Z" stroke-linejoin="round" />
+            </svg>
+            <span class="count-num hidden" id="saved-count-badge">0</span>
+          </button>
+
+          <button id="theme-toggle-btn" class="icon-btn" type="button" title="切换浅色/深色主题" aria-label="切换主题">
+            <svg class="icon-md icon-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65">
+              <circle cx="10" cy="10" r="3.6" />
+              <path d="M10 2.4V4.2M10 15.8V17.6M2.4 10H4.2M15.8 10H17.6M4.6 4.6L5.9 5.9M14.1 14.1L15.4 15.4M15.4 4.6L14.1 5.9M5.9 14.1L4.6 15.4" stroke-linecap="round" />
+            </svg>
+            <svg class="icon-md icon-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65">
+              <path d="M15.8 12.6A6.5 6.5 0 0 1 7.4 4.2A6.7 6.7 0 1 0 15.8 12.6Z" stroke-linejoin="round" />
+            </svg>
+          </button>
         </div>
-      </a>
-
-      <div class="masthead-actions">
-        <button id="cmd-trigger-btn" class="nav-pill cmd-pill" type="button" title="打开全局命令面板 (Ctrl+K)">
-          <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
-            <circle cx="9" cy="9" r="5.8" />
-            <path d="M13.4 13.4L17 17" stroke-linecap="round" />
-          </svg>
-          <span class="hide-xs">全库速查</span>
-          <kbd class="kbd-hint">⌘K</kbd>
-        </button>
-
-        <button id="nav-matrix-btn" class="nav-pill" type="button" aria-expanded="false" aria-controls="matrix-body">
-          <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
-            <rect x="2.5" y="3.5" width="15" height="13" rx="2" />
-            <path d="M2.5 8H17.5M8 8V16.5" />
-          </svg>
-          <span class="hide-xs">选型矩阵</span>
-        </button>
-
-        <button id="nav-vault-btn" class="nav-pill" type="button">
-          <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
-            <path d="M4 4.5C4 3.7 4.7 3 5.5 3H16V16.5H5.5C4.7 16.5 4 15.8 4 15V4.5Z" />
-            <path d="M4 14.5H16M7.5 7H13" stroke-linecap="round" />
-          </svg>
-          <span class="hide-xs">资源论文库</span>
-          <span class="count-badge" id="nav-vault-badge">--</span>
-        </button>
-
-        <button id="nav-saved-btn" class="nav-pill" type="button">
-          <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
-            <path d="M5.5 3.2H14.5C15.1 3.2 15.5 3.6 15.5 4.2V16.8L10 13.5L4.5 16.8V4.2C4.5 3.6 4.9 3.2 5.5 3.2Z" stroke-linejoin="round" />
-          </svg>
-          <span class="hide-sm">收藏</span>
-          <span class="count-badge" id="saved-count-badge">0</span>
-        </button>
-
-        <div class="theme-segmented" role="group" aria-label="切换主题">
-          <button type="button" class="seg-btn active" data-theme-choice="paper">昼 · 宣纸高定</button>
-          <button type="button" class="seg-btn" data-theme-choice="obsidian">夜 · 墨曜展馆</button>
-        </div>
-
-        <button id="contribute-btn" class="seal-btn" type="button">关于与共建</button>
       </div>
     </div>
   </header>
 
-  <main class="container page-shell" id="top">
-    <!-- Asymmetric 2-Column Editorial Hero Bento -->
-    <section class="hero-bento">
-      <div class="hero-plate">
-        <div class="hero-watermark" id="hero-watermark" aria-hidden="true">ALMANAC · OSS</div>
+  <div class="container app-shell" id="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="分类导航">
+      <section class="facet-group" id="cat-group">
+        <nav class="facet-list" id="category-bar" aria-label="分类"></nav>
+        <nav class="facet-list hidden" id="vault-type-bar" aria-label="资源类型"></nav>
+      </section>
+    </aside>
 
-        <div class="plate-head">
-          <div class="plate-kicker">
-            <span class="live-dot" aria-hidden="true"></span>
-            <span class="mono" id="hero-kicker">OPEN-SOURCE TEMPLATE · SYNTHETIC SHOWCASE · ZERO BUILD</span>
-          </div>
-
-          <h1 class="hero-headline" id="hero-headline">
-            把社群高频讨论中的每一次真知，<br />策展为可检索的群智档案馆。
-          </h1>
-
-          <p class="hero-lead" id="site-desc">
-            面向中文技术社群的纯静态、零构建知识蒸馏站点模板：支持多数据源脱敏整合、双层 50 日活跃脉搏可视化、⌘K 全库命令检索与一键微信群转发格式生成（本公开演示站内置纯合成示例数据）。
-          </p>
-        </div>
-
-        <div class="plate-controls">
-          <div class="hero-search-box">
-            <svg class="search-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <circle cx="9" cy="9" r="6" />
-              <path d="M13.6 13.6L17.2 17.2" stroke-linecap="round" />
+    <main class="workspace" id="top">
+      <div class="workspace-bar" id="workspace-top">
+        <div class="mobile-cat-wrap" id="mobile-cat-wrap">
+          <button
+            type="button"
+            class="ghost-btn mobile-cat-btn"
+            id="mobile-cat-btn"
+            aria-expanded="false"
+            aria-controls="mobile-cat-menu"
+            title="切换分类"
+          >
+            <span class="mobile-cat-icon" id="mobile-cat-icon"></span>
+            <span id="mobile-cat-label">全部档案</span>
+            <svg class="icon-xs" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+              <path d="M4.2 6.2L8 10L11.8 6.2" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
-            <input
-              id="search-input"
-              type="search"
-              placeholder="实时检索知识库档案：Agent 协作、评测基准、算力薅羊毛、安全避坑..."
-              aria-label="实时筛选知识库档案"
-            />
-            <button id="clear-search" class="clear-search hidden" type="button" aria-label="清空搜索">×</button>
+          </button>
+          <div class="mobile-cat-menu hidden" id="mobile-cat-menu" role="menu" aria-label="分类菜单"></div>
+        </div>
+
+        <div class="workspace-meta" id="workspace-meta">
+          <div class="layout-switch" id="layout-switcher" role="group" aria-label="切换视图形态">
+            <button type="button" class="layout-btn active" data-layout="gallery" title="画廊视图" aria-label="画廊视图" aria-pressed="true">
+              <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3" y="3" width="6" height="6" rx="1.2" /><rect x="11" y="3" width="6" height="6" rx="1.2" />
+                <rect x="3" y="11" width="6" height="6" rx="1.2" /><rect x="11" y="11" width="6" height="6" rx="1.2" />
+              </svg>
+            </button>
+            <button type="button" class="layout-btn" data-layout="almanac" title="目录视图" aria-label="目录视图" aria-pressed="false">
+              <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M3.5 5.5H16.5M3.5 10H16.5M3.5 14.5H16.5" stroke-linecap="round" />
+              </svg>
+            </button>
+            <button type="button" class="layout-btn" data-layout="chronicle" title="时间轴视图" aria-label="时间轴视图" aria-pressed="false">
+              <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="10" cy="10" r="6.8" />
+                <path d="M10 6.2V10.2L12.8 11.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
           </div>
 
-          <div class="quick-chips" id="quick-chips" aria-label="热门快捷检索"></div>
-
-          <div class="kpi-strip">
-            <div class="kpi-item">
-              <span class="kpi-val mono" id="kpi-entries">--</span>
-              <span class="kpi-lbl">原子精华档案</span>
+          <div class="filter-popover-wrap" id="filter-popover-wrap">
+            <div class="filter-trigger-group" id="filter-trigger-group">
+              <button
+                type="button"
+                class="ghost-btn"
+                id="filter-toggle-btn"
+                aria-expanded="false"
+                aria-controls="filter-popover"
+                title="来源、状态与标签筛选"
+              >
+                <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+                  <path d="M3.2 4.8H16.8L11.6 10.8V15.4L8.4 16.8V10.8L3.2 4.8Z" stroke-linejoin="round" />
+                </svg>
+                <span>筛选</span>
+                <span class="filter-badge hidden" id="filter-active-badge">0</span>
+              </button>
+              <button
+                type="button"
+                class="icon-btn filter-clear-btn hidden"
+                id="popover-reset-btn"
+                title="重置筛选"
+                aria-label="重置筛选"
+              >
+                <svg class="icon-xs" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4.5 4.5L11.5 11.5M11.5 4.5L4.5 11.5" stroke-linecap="round" />
+                </svg>
+              </button>
             </div>
-            <div class="kpi-item">
-              <span class="kpi-val mono" id="kpi-resources">--</span>
-              <span class="kpi-lbl">论文与资源库</span>
-            </div>
-            <div class="kpi-item">
-              <span class="kpi-val mono" id="kpi-records">--</span>
-              <span class="kpi-lbl">示例覆盖记录</span>
-            </div>
-            <div class="kpi-item">
-              <span class="kpi-val mono" id="kpi-groups">--</span>
-              <span class="kpi-lbl">数据来源通道</span>
-            </div>
-          </div>
-        </div>
-      </div>
 
-      <!-- True SVG Dual-Layer 50-Day Pulse Observatory -->
-      <aside class="pulse-panel" aria-label="50日活跃脉搏观测台">
-        <div class="pulse-head">
-          <div>
-            <span class="mono pulse-eyebrow">50-DAY ACTIVITY PULSE OBSERVATORY</span>
-            <h2>50 日活跃曲线与关键里程碑</h2>
-          </div>
-          <span class="mono pulse-peak-tag" id="pulse-peak-tag">PEAK --</span>
-        </div>
+            <div class="filter-popover hidden" id="filter-popover" role="region" aria-label="筛选条件">
+              <div class="facet-group">
+                <div class="facet-label">来源</div>
+                <div class="facet-list" id="group-ribbon"></div>
+              </div>
 
-        <div class="pulse-svg-wrap" id="pulse-svg-wrap">
-          <svg id="pulse-svg" viewBox="0 0 560 176" preserveAspectRatio="none" role="img" aria-label="50天消息折线与柱状图"></svg>
-          <div class="pulse-axis mono" id="pulse-axis">
-            <span>DAY 01</span>
-            <span>DAY 13</span>
-            <span>DAY 25</span>
-            <span>PEAK</span>
-            <span>DAY 50</span>
-          </div>
-        </div>
+              <div class="facet-group" id="scope-group">
+                <div class="facet-label">状态</div>
+                <div class="scope-inline" id="scope-segmented" role="group" aria-label="条目状态">
+                  <button type="button" class="scope-btn active" data-scope="active">有效</button>
+                  <button type="button" class="scope-btn" data-scope="all">全部</button>
+                  <button type="button" class="scope-btn" data-scope="saved">收藏</button>
+                </div>
+              </div>
 
-        <div class="pulse-readout" id="pulse-readout">
-          <div class="readout-top">
-            <span class="mono readout-date" id="readout-date">--</span>
-            <div class="readout-nums mono">
-              <span id="readout-msgs">-- 条消息</span>
-              <span id="readout-active">-- 人活跃</span>
+              <div class="facet-group" id="tag-filter-bar">
+                <div class="facet-label">标签</div>
+                <div class="tags-wrap" id="tag-pills"></div>
+              </div>
             </div>
           </div>
-          <p class="readout-milestone" id="readout-milestone">加载当日里程碑...</p>
-        </div>
-      </aside>
-    </section>
 
-    <!-- Source Ribbon -->
-    <section class="group-ribbon-section" aria-label="数据来源筛选">
-      <div class="double-rule-head">
-        <div class="section-title-wrap">
-          <span class="mono section-kicker">SOURCE ARCHIVES · ANONYMIZED CROSS-POLLINATION</span>
-          <h2>数据来源筛选</h2>
-        </div>
-        <span class="mono section-note">示例仓库仅含纯合成演示数据，真实聊天记录永不进入公开版本库</span>
-      </div>
-      <div class="group-ribbon" id="group-ribbon"></div>
-    </section>
+          <div class="sort-menu-wrap" id="sort-menu-wrap">
+            <button
+              type="button"
+              class="ghost-btn"
+              id="sort-btn"
+              aria-expanded="false"
+              aria-controls="sort-menu"
+              title="排序方式"
+              aria-label="排序方式"
+            >
+              <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M4 6H16M6 10H14M8 14H12" stroke-linecap="round" />
+              </svg>
+              <span id="sort-label">默认</span>
+              <svg class="icon-xs sort-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+                <path d="M4.2 6.2L8 10L11.8 6.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
 
-    <!-- Data-Driven Curated Spotlight Bento Strip -->
-    <section class="spotlight-section" id="spotlight-section" aria-label="镇馆置顶">
-      <div class="double-rule-head">
-        <div class="section-title-wrap">
-          <span class="mono section-kicker">CURATED EXHIBITION</span>
-          <h2>镇馆置顶 · 本期必看</h2>
-        </div>
-        <span class="mono section-note">DATA-DRIVEN SPOTLIGHT CARDS</span>
-      </div>
-
-      <div class="spotlight-grid" id="spotlight-grid"></div>
-    </section>
-
-    <!-- Collapsible 8-Scenario Tool Selection Matrix -->
-    <section class="matrix-section" id="matrix-section">
-      <button class="matrix-toggle-bar" id="matrix-toggle-btn" type="button" aria-expanded="false" aria-controls="matrix-body">
-        <div class="matrix-toggle-left">
-          <span class="mono matrix-code">INDEX · SCENARIO MATRIX</span>
-          <span class="matrix-title" id="matrix-title">八大实战场景工具选型矩阵（写代码 / 办公入门 / 多模态 / OCR / 中转对比 / 代理协作 / AI4Science / 端侧部署）</span>
-        </div>
-        <span class="matrix-chevron mono" id="matrix-chevron">展开矩阵 +</span>
-      </button>
-
-      <div class="matrix-body hidden" id="matrix-body">
-        <div class="matrix-table-wrap">
-          <table class="matrix-table">
-            <thead>
-              <tr>
-                <th>使用场景</th>
-                <th>首选推荐</th>
-                <th>备选方案</th>
-                <th>实战避坑提示</th>
-                <th>溯源</th>
-              </tr>
-            </thead>
-            <tbody id="matrix-tbody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- Workspace Mode Switcher + Category Navigation + Filter Controls -->
-    <section class="controls-band" id="workspace-top" aria-label="视图与分类控制">
-      <div class="workspace-bar">
-        <div class="view-switcher" id="view-switcher" role="tablist" aria-label="知识库展示视图">
-          <button type="button" class="view-tab active" data-view="gallery" role="tab" aria-selected="true">策展画廊</button>
-          <button type="button" class="view-tab" data-view="almanac" role="tab" aria-selected="false">紧凑目录</button>
-          <button type="button" class="view-tab" data-view="vault" role="tab" aria-selected="false">全量资源与论文库 <span class="cat-count" id="vault-tab-count">--</span></button>
-          <button type="button" class="view-tab" data-view="chronicle" role="tab" aria-selected="false">编年史轴</button>
-        </div>
-
-        <div class="filter-right">
-          <div class="scope-segmented" id="scope-segmented" role="group" aria-label="条目状态筛选">
-            <button type="button" class="scope-btn active" data-scope="active">仅看有效</button>
-            <button type="button" class="scope-btn" data-scope="all">含历史归档</button>
-            <button type="button" class="scope-btn" data-scope="saved">我的收藏</button>
+            <div class="sort-menu hidden" id="sort-menu" role="menu" aria-label="排序方式">
+              <button type="button" class="more-menu-item active" data-sort="priority" role="menuitem"><span>默认</span></button>
+              <button type="button" class="more-menu-item" data-sort="newest" role="menuitem"><span>最新</span></button>
+              <button type="button" class="more-menu-item" data-sort="oldest" role="menuitem"><span>最早</span></button>
+            </div>
           </div>
-
-          <select id="sort-select" class="sort-select" aria-label="排序方式">
-            <option value="priority">按精选权重</option>
-            <option value="newest">按最新日期</option>
-            <option value="oldest">按最早日期</option>
-          </select>
-
-          <span class="result-count mono" id="result-count">0 份档案</span>
         </div>
       </div>
 
-      <!-- Category Strip (for Dossier Views) OR Vault Type Strip (for Vault View) -->
-      <nav class="category-strip" id="category-bar" aria-label="知识库分类"></nav>
-      <nav class="category-strip hidden" id="vault-type-bar" aria-label="资源类型筛选"></nav>
+      <section class="archive-feed" id="archive-feed" aria-live="polite"></section>
 
-      <div class="filter-bar" id="tag-filter-bar">
-        <div class="tags-wrap" id="tag-pills"></div>
+      <div class="load-more-wrap hidden" id="load-more-wrap">
+        <button type="button" class="ghost-btn load-more-btn" id="load-more-btn">加载更多</button>
       </div>
-    </section>
 
-    <!-- Main Archive Feed -->
-    <section class="archive-feed" id="archive-feed" aria-live="polite"></section>
-
-    <div class="load-more-wrap hidden" id="load-more-wrap">
-      <button type="button" class="nav-pill load-more-btn" id="load-more-btn">加载更多档案</button>
-    </div>
-
-    <div class="empty-state hidden" id="empty-state">
-      <p class="mono empty-code">NO MATCHING RECORD</p>
-      <h3>没有找到匹配的档案或资源</h3>
-      <p>可以尝试更换关键词、切换来源，或放宽「含历史归档」筛选。</p>
-      <button id="reset-filters" class="seal-btn" type="button">重置并查看全部</button>
-    </div>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <strong id="footer-title">Group Almanac · 群智图鉴</strong>
-        <span id="footer-desc"> — 零构建纯静态社群知识蒸馏与 50 日活跃观测模板</span>
+      <div class="empty-state hidden" id="empty-state">
+        <p>没有匹配的记录</p>
+        <button id="reset-filters" class="ghost-btn" type="button">重置筛选</button>
       </div>
-      <div class="mono footer-meta">
-        <span>MIT Open Source · Synthetic Demo Data · <a href="https://github.com/WenNinghan/group-almanac" target="_blank" rel="noopener noreferrer" style="color:inherit;">GitHub 仓库 ↗</a></span>
-      </div>
-    </div>
-  </footer>
+    </main>
+  </div>
 
-  <!-- Raycast-Style Cmd+K Command Palette -->
-  <div class="palette-backdrop hidden" id="cmd-palette" role="dialog" aria-modal="true" aria-label="全库命令检索面板">
+  <!-- Fullscreen Search Overlay -->
+  <div class="palette-backdrop hidden" id="cmd-palette" role="dialog" aria-modal="true" aria-label="全局检索">
     <div class="palette-box">
       <div class="palette-input-row">
-        <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
-          <circle cx="9" cy="9" r="5.8" />
-          <path d="M13.4 13.4L17 17" stroke-linecap="round" />
+        <svg class="icon-md palette-search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <circle cx="8.8" cy="8.8" r="5.6" />
+          <path d="M13.2 13.2L16.8 16.8" stroke-linecap="round" />
         </svg>
         <input
           id="cmd-input"
           type="text"
-          placeholder="搜索全部档案与论文/GitHub/工具库（支持 ↑↓ 回车直达）..."
+          placeholder="搜索档案、资源、选型矩阵..."
           autocomplete="off"
         />
-        <kbd class="kbd-hint">ESC</kbd>
+        <button id="cmd-clear-btn" class="icon-btn hidden" type="button" title="清空" aria-label="清空搜索">
+          <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M5.5 5.5L14.5 14.5M14.5 5.5L5.5 14.5" stroke-linecap="round" />
+          </svg>
+        </button>
+        <button id="cmd-close-btn" class="palette-esc-btn mono" type="button" title="关闭 (Esc)" aria-label="关闭搜索">ESC</button>
       </div>
       <div class="palette-results" id="cmd-results"></div>
       <div class="palette-foot mono">
         <span>↑↓ 选择</span>
-        <span>Enter 打开档案或链接</span>
+        <span class="pal-foot-lr">←→ 切栏</span>
+        <span>Enter 打开</span>
         <span>Esc 关闭</span>
       </div>
     </div>
   </div>
 
-  <!-- Silky Animated Slide-Over Reading Dossier Drawer -->
+  <!-- Slide-Over Reading Drawer -->
   <div class="drawer-backdrop" id="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
     <div class="drawer-panel">
       <div class="drawer-topbar">
         <div class="drawer-id-group">
-          <span class="group-badge" id="drawer-group">来源</span>
-          <span class="mono drawer-code" id="drawer-code">MN·01</span>
-          <span class="drawer-cat" id="drawer-cat">分类</span>
-          <span class="seal-stamp" id="drawer-status">状态</span>
+          <span class="group-inline" id="drawer-group"></span>
+          <span class="drawer-sep" aria-hidden="true">·</span>
+          <span class="drawer-cat" id="drawer-cat"></span>
+          <span class="drawer-sep" aria-hidden="true">·</span>
+          <span class="status-inline" id="drawer-status"></span>
         </div>
         <div class="drawer-top-actions">
-          <button type="button" class="nav-pill" id="drawer-bookmark-btn">
-            <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+          <button type="button" class="icon-btn" id="drawer-bookmark-btn" title="收藏" aria-label="收藏">
+            <svg class="icon-md" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65">
               <path d="M5.5 3.2H14.5C15.1 3.2 15.5 3.6 15.5 4.2V16.8L10 13.5L4.5 16.8V4.2C4.5 3.6 4.9 3.2 5.5 3.2Z" stroke-linejoin="round" />
             </svg>
-            <span id="drawer-bookmark-label">收藏档案</span>
           </button>
-          <button type="button" class="close-circle" id="drawer-close-btn" aria-label="关闭档案抽屉">×</button>
+          <button type="button" class="icon-btn" id="drawer-close-btn" title="关闭 (Esc)" aria-label="关闭">
+            <svg class="icon-md" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M5 5L15 15M15 5L5 15" stroke-linecap="round" />
+            </svg>
+          </button>
         </div>
       </div>
 
@@ -351,25 +319,31 @@
         <p class="drawer-summary" id="drawer-summary"></p>
 
         <div class="drawer-callout hidden" id="drawer-caveat">
-          <span class="mono callout-label">避坑 / 核查提示</span>
+          <svg class="icon-sm callout-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M10 3.2L17.4 16.2H2.6L10 3.2Z" stroke-linejoin="round" />
+            <path d="M10 8V11.5M10 14H10.01" stroke-linecap="round" />
+          </svg>
           <p id="drawer-caveat-text"></p>
         </div>
 
         <div class="drawer-section">
-          <h4 class="mono drawer-subhead">详细要点 · KEY NOTES</h4>
           <ul class="drawer-details" id="drawer-details"></ul>
         </div>
 
         <div class="drawer-copy-box hidden" id="drawer-copy-box">
           <div class="copy-box-head">
-            <span class="mono">快捷复制内容</span>
-            <button type="button" class="inline-copy-btn" id="drawer-copy-btn">复制</button>
+            <span id="drawer-copy-label">快捷复制</span>
+            <button type="button" class="icon-btn" id="drawer-copy-btn" title="复制内容" aria-label="复制内容">
+              <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65">
+                <rect x="7" y="7" width="9.5" height="9.5" rx="1.6" />
+                <path d="M13 7V5C13 4.2 12.3 3.5 11.5 3.5H5C4.2 3.5 3.5 4.2 3.5 5V11.5C3.5 12.3 4.2 13 5 13H7" />
+              </svg>
+            </button>
           </div>
           <pre class="mono copy-pre" id="drawer-copy-value"></pre>
         </div>
 
         <div class="drawer-section hidden" id="drawer-links-section">
-          <h4 class="mono drawer-subhead">相关链接 · REFERENCES</h4>
           <div class="drawer-links" id="drawer-links"></div>
         </div>
 
@@ -378,44 +352,29 @@
 
       <div class="drawer-footer">
         <div class="drawer-nav-pair">
-          <button type="button" class="nav-pill" id="drawer-prev-btn">← 上一份</button>
-          <button type="button" class="nav-pill" id="drawer-next-btn">下一份 →</button>
+          <button type="button" class="icon-btn" id="drawer-prev-btn" title="上一条 (←)" aria-label="上一条">
+            <svg class="icon-md" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M12.5 4.8L7.2 10L12.5 15.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="drawer-next-btn" title="下一条 (→)" aria-label="下一条">
+            <svg class="icon-md" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M7.5 4.8L12.8 10L7.5 15.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
         </div>
-        <div class="mono drawer-source">
-          <span id="drawer-date">2026-11-28</span>
-          <span>·</span>
-          <span id="drawer-source-id">demo#001</span>
-        </div>
-        <button type="button" class="seal-btn" id="drawer-wechat-copy">复制微信群转发版</button>
+        <span class="mono drawer-date" id="drawer-date"></span>
+        <button type="button" class="ghost-btn" id="drawer-wechat-copy" title="复制为纯文本转发">
+          <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65">
+            <path d="M4.5 10.5V15.5C4.5 16.1 4.9 16.5 5.5 16.5H14.5C15.1 16.5 15.5 16.1 15.5 15.5V10.5M10 3.5V12.5M6.8 6.7L10 3.5L13.2 6.7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>转发文本</span>
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- Open-Source Guide & Contribution Modal -->
-  <div class="modal-backdrop hidden" id="contribute-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-card">
-      <div class="modal-head">
-        <div>
-          <span class="mono modal-kicker">OPEN-SOURCE TEMPLATE · PRIVACY FIRST</span>
-          <h3 id="modal-title">基于自己的社群数据部署或参与前端共创</h3>
-        </div>
-        <button id="close-modal" class="close-circle" type="button" aria-label="关闭弹窗">×</button>
-      </div>
-      <div class="modal-body">
-        <p>本开源项目遵循「前端模板完全公开、真实群聊数据本地私有」原则：</p>
-        <ul>
-          <li><strong>隐私保护红线</strong>：本公开演示站仅使用 <code>scripts/generate_demo_data.py</code> 生成的<strong>纯合成示例数据</strong>，不包含任何真实群成员昵称、个人联系方式或聊天原文。</li>
-          <li><strong>接入自有知识库</strong>：在本地将脱敏生成的 JSON 覆盖至 <code>site/data/kb-data.json</code>，运行 <code>python scripts/validate_dataset.py site/data/kb-data.json</code> 校验证书与隐私规则后，部署 <code>site/</code> 目录即可。</li>
-          <li><strong>代码与设计共建</strong>：欢迎前往 <a href="https://github.com/WenNinghan/group-almanac" target="_blank" rel="noopener noreferrer">WenNinghan/group-almanac</a> 提交 Issue 或 Pull Request 一起打磨视觉与交互。</li>
-        </ul>
-      </div>
-      <div class="modal-foot">
-        <button id="modal-ok" class="seal-btn" type="button">知道了</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="toast hidden" id="toast" role="status" aria-live="polite">已复制到剪贴板</div>
+  <div class="toast hidden" id="toast" role="status" aria-live="polite">已复制</div>
 
   <script src="app.js"></script>
 </body>
